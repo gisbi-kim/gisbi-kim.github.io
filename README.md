@@ -85,6 +85,12 @@ summary, date, authors, tags, and draft front matter.
 is linked from the notes collection using `external_link`. It organizes 26 videos
 by topic and provides bilingual notes and links to speakers and videos.
 
+[IROS 2026 Chinese Web Review](https://gisbi-kim.github.io/iros-2026-chinese-review/)
+links each quotation heading to its passage in the source article using a browser
+text fragment. For excerpts drawn from several passages, the link can highlight
+the key passage. When updating a quotation, copy the matching text from the
+source and verify that the link scrolls to it in a browser.
+
 [FieldAI JD Atlas](https://gisbi-kim.github.io/fieldai-jd-atlas/)
 is linked from `content/notes/fieldai-jd-atlas/index.md` using `external_link`.
 The separate public repository hosts 64 robotics and spatial AI job descriptions
