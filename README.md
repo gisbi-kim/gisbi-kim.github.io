@@ -103,6 +103,11 @@ automatically refreshed. This personal-project link does not change CV records.
 is linked from the Notes collection using `external_link`. The bilingual essay
 traces robot learning models through their inputs, outputs, and control timescales.
 
+[The Outsiders’ Invasion and Vibe Robotics](https://gisbi-kim.github.io/vibe-robotics/)
+is linked from `content/notes/vibe-robotics/index.md` using `external_link`.
+The standalone essay offers Korean and English editions, an interactive Elo
+chart, and a robot control architecture explorer.
+
 [Research-Community Fit](https://gisbi-kim.github.io/notes/research-community-fit/)
 (October 11, 2026) connects Sean Ellis's PMF question to research planning and
 lasting use. It distinguishes the source image, public PMF references, the
