@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-18",
+  "updatedAt": "2026-11-27",
   "sections": {
     "publications": {
       "title": "Publications/Patents",
@@ -338,6 +338,17 @@
         "Video"
       ],
       "rows": [
+        {
+          "Date": "2027.02.02",
+          "Event/Session": "Invited Talk, 2027 KSME Physical AI Workshop",
+          "Host / Venue": "Kumoh National Institute of Technology, Gumi, South Korea",
+          "Invitation From": "Korean Society of Mechanical Engineers (KSME), Mechanical Artificial Intelligence Research Group",
+          "Title": "TBA",
+          "Slide Link": "",
+          "Event Link": "",
+          "Scope": "Domestic",
+          "Type": "Conference"
+        },
         {
           "Date": "2026.12.04",
           "Event/Session": "Invited Talk, 14th International Conference on Robot Intelligence Technology and Applications (RiTA 2026)",
