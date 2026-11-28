@@ -1053,6 +1053,11 @@
           "GitHub": "https://github.com/gisbi-kim/hwp-grid"
         },
         {
+          "Title": "JCR Robotics Journal Rankings",
+          "Description": "Compare annual Journal Impact Factor rankings and quartiles for robotics journals from 2016 to 2025. Available in Korean and English.",
+          "Link": "https://gisbi-kim.github.io/jcr-robotics-rankings/"
+        },
+        {
           "Title": "Robotics Venue Guides",
           "Description": "Korean student guides to major robotics conferences, journals, and magazines—explaining each venue's role, research culture, and publication fit.",
           "Link": "https://gisbi-kim.github.io/robotics-venue-guides-kr/"
