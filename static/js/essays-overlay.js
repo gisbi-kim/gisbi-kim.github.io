@@ -2,6 +2,12 @@
   const originalFetch = window.fetch.bind(window);
   const essays = [
     {
+      "Published Date": "2026.11.29",
+      "Title": "Paper Inflation Hedge",
+      "Tags": "AI, Research, Paper Inflation, Inflation Hedge, Open Source, Taste",
+      "Link": "https://gisbi-kim.github.io/paper-inflation-hedge/"
+    },
+    {
       "Published Date": "2026.10.11",
       "Title": "취향을 높이 삽시다. 취향을 구현합시다.",
       "Tags": "AI, Robotics, Taste, Peer Review, Physical AI",
