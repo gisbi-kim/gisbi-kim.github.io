@@ -45,10 +45,12 @@ def render_service(data):
         date, role, venue, title = (item.get(k, '').strip() for k in ('Date', 'Role', 'Venue', 'Title'))
         if not all((date, role, venue, title)):
             raise ValueError('Each academic service entry requires Date, Role, Venue and Title')
-        year = re.match(r'^(\d{4})(?:\.\d{2})?(?:[–-]present)?$', date)
+        year = re.match(r'^(\d{4})(?:\.\d{2})?(?:[–-](present|\d{4}))?$', date)
         if not year:
             raise ValueError(f'Unsupported service date: {date}')
-        date_text = year[1] + ('--present' if date.endswith('present') else '')
+        if year[2] and year[2] != 'present' and int(year[2]) < int(year[1]):
+            raise ValueError(f'Invalid service date range: {date}')
+        date_text = year[1] + ('--' + year[2] if year[2] else '')
         role = latex(role)
         text = latex(title)
         link = item.get('Tutorial Site') or item.get('Website') or item.get('Explorer') or ''

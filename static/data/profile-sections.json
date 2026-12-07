@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-07",
   "sections": {
     "publications": {
       "title": "Publications/Patents",
@@ -879,6 +879,17 @@
         "Website"
       ],
       "rows": [
+        {
+          "Date": "2027–2028",
+          "Category": "Domestic Society",
+          "Venue": "ICROS",
+          "Role": "Elected Council Member (17th Council)",
+          "Event": "",
+          "Title": "Institute of Control, Robotics and Systems",
+          "Tutorial Site": "",
+          "Explorer": "",
+          "Website": "https://icros.org/eng"
+        },
         {
           "Date": "2027.07",
           "Category": "International Conf",
