@@ -680,6 +680,21 @@
   width: 2.6rem;
 }
 
+.talk-image-modal-caption {
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 0 0.25rem;
+}
+
+.talk-image-modal-caption strong {
+  display: block;
+  color: #8dbdff;
+}
+
+.talk-image-modal-dialog:has(.talk-image-modal-caption:not([hidden])) .talk-image-modal-stage {
+  max-height: 65dvh;
+}
+
 .talk-image-modal-footer {
   align-items: center;
   color: rgba(255, 255, 255, 0.82);

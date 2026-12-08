@@ -30,7 +30,7 @@ Selected contributions:
 ## What you'll find here
 
 - 📝 **Posts** — research notes, lecture material, occasional essays on AI-native research and academic craft
-- 🎤 **Talks** — conference, seminar, and invited talk slides
+- 🎤 **Talks** — conference, seminar, and invited talk slides, with a two-photo gallery for RiTA 2026
 - 📚 **Publications** — papers with code, data, and supplementary material
 - 🧪 **Projects** — APRL research threads and lab software releases
 - 🎓 **Teaching** — DGIST courses (RT604 SLAM, MECH301 Robots for Human, ...)

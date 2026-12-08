@@ -334,6 +334,7 @@
         "Invitation From",
         "Title",
         "Slide Link",
+        "Photo",
         "Event Link",
         "Video"
       ],
@@ -357,6 +358,8 @@
           "Title": "Toward Efficient, Scalable, and Human-Like Robot Navigation Intelligence",
           "Slide Link": "https://gisbi-kim.github.io/rita2026-talk-30min/",
           "Slide Link Label": "Web Slides",
+          "Photo": ["/images/talks/rita2026-1.jpg", "/images/talks/rita2026-2.jpg"],
+          "Photo Caption": "My invited talk at RiTA 2026 at the National Science Museum in Daejeon, South Korea.",
           "Event Link": "https://icrita.org/",
           "Scope": "International"
         },

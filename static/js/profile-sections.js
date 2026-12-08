@@ -1,5 +1,5 @@
 (function () {
-  const linkColumns = new Set(["Certificate", "Details Page", "Download Link", "Slide Link", "Video", "Lecture Material Links", "Link", "Tutorial Site", "Explorer", "Event Link", "Website", "GitHub", "Award Photos", "Conference Photos"]);
+  const linkColumns = new Set(["Certificate", "Details Page", "Download Link", "Slide Link", "Photo", "Video", "Lecture Material Links", "Link", "Tutorial Site", "Explorer", "Event Link", "Website", "GitHub", "Award Photos", "Conference Photos"]);
   const compactColumns = new Set(["Year", "Date", "Published Date", "Semester", "Code", "Types", "Category"]);
   const linkLabels = {
     "Certificate": "Award certificate ↗",
@@ -625,8 +625,11 @@
           .join("");
         const actionHtml = actions
           .filter((column) => row[column] && !(isAwardsSection && column === "Event Link"))
-          .map((column) =>
-            isAwardsSection && row["Photo Viewer"] && ["Certificate", "Award Photos"].includes(column)
+          .map((column) => {
+            if (isTalksSection && column === "Photo") {
+              return `<button class="profile-data-link award-photo-link" type="button" aria-haspopup="dialog" data-talk-popup-images="${escapeHtml(row.Photo.join("|"))}" data-talk-popup-title="${escapeHtml(row.Title)}" data-photo-date="${escapeHtml(row.Date)}" data-photo-caption="${escapeHtml(row["Photo Caption"] || "")}">Photo</button>`;
+            }
+            return isAwardsSection && row["Photo Viewer"] && ["Certificate", "Award Photos"].includes(column)
               ? `<button class="profile-data-link award-photo-link" type="button" data-talk-popup-images="${escapeHtml(column === "Certificate" ? `${row["Certificate"]}|${row["Award Photos"]}` : `${row["Award Photos"]}|${row["Certificate"]}`)}" data-talk-popup-title="IROS 2025 HEAI Best Poster Award">${escapeHtml(linkLabels[column].replace(" ↗", ""))}</button>`
               : renderValue(
               column,
@@ -642,8 +645,8 @@
                     ? "PDF"
                     : "Website"
                   : ""
-            )
-          )
+            );
+          })
           .join(", ");
         const actionsBlock = actionHtml ? `<div class="profile-data-action">${actionHtml}</div>` : "";
         const hasCardFigure = isPublicationSection || isFundedProjectsSection;
@@ -805,7 +808,7 @@
 
     mount.querySelectorAll("[data-talk-popup-images]").forEach((button) => {
       button.addEventListener("click", () => {
-        openTalkImageModal(button.getAttribute("data-talk-popup-images"), button.getAttribute("data-talk-popup-title"));
+        openTalkImageModal(button.getAttribute("data-talk-popup-images"), button.getAttribute("data-talk-popup-title"), button.dataset.photoDate, button.dataset.photoCaption);
       });
     });
 
@@ -827,6 +830,7 @@
           <button class="talk-image-modal-button talk-image-modal-button-prev" type="button" aria-label="Previous image">‹</button>
           <button class="talk-image-modal-button talk-image-modal-button-next" type="button" aria-label="Next image">›</button>
         </div>
+        <div class="talk-image-modal-caption" hidden><strong></strong><span></span></div>
         <div class="talk-image-modal-footer">
           <span class="talk-image-modal-count" aria-live="polite"></span>
           <div class="talk-image-modal-dots" aria-label="Image selector"></div>
@@ -888,10 +892,14 @@
     showTalkImageSlide(modal, modal._talkImageState.index + direction);
   }
 
-  function openTalkImageModal(sources, title) {
+  function openTalkImageModal(sources, title, date, caption) {
     const images = String(sources || "").split("|").map((image) => image.trim()).filter(Boolean);
     if (!images.length) return;
     const modal = ensureTalkImageModal();
+    const description = modal.querySelector(".talk-image-modal-caption");
+    description.hidden = !caption;
+    description.querySelector("strong").textContent = date || "";
+    description.querySelector("span").textContent = caption || "";
     modal._returnFocus = document.activeElement;
     modal._talkImageState = { images, title: title || "Image gallery", index: 0 };
     showTalkImageSlide(modal, 0);
