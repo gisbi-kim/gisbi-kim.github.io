@@ -2,6 +2,12 @@
   const originalFetch = window.fetch.bind(window);
   const essays = [
     {
+      "Published Date": "2026.12.14",
+      "Title": "2027년, 연구의 병목은 검증으로 이동한다",
+      "Tags": "AI, Robotics, SLAM, Verification, Benchmarking",
+      "Link": "https://gisbi-kim.github.io/verification-bottleneck/"
+    },
+    {
       "Published Date": "2026.11.29",
       "Title": "Paper Inflation Hedge",
       "Tags": "AI, Research, Paper Inflation, Inflation Hedge, Open Source, Taste",
@@ -141,7 +147,7 @@
         });
     }
 
-    data.updatedAt = "2026-10-11T00:00:00+09:00";
+    data.updatedAt = "2026-12-14T00:00:00+09:00";
 
     const headers = new Headers(response.headers);
     headers.set("content-type", "application/json; charset=utf-8");
