@@ -647,7 +647,7 @@
                   : ""
             );
           })
-          .join(", ");
+          .join("");
         const actionsBlock = actionHtml ? `<div class="profile-data-action">${actionHtml}</div>` : "";
         const hasCardFigure = isPublicationSection || isFundedProjectsSection;
         const fundedStatusClass =

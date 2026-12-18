@@ -4,7 +4,7 @@ date: 2024-12-01
 type: landing
 
 design:
-  spacing: '5rem'
+  spacing: '1.25rem'
 
 sections:
   - block: about.biography
@@ -189,7 +189,7 @@ sections:
       title: Essays
       text: |
         <p class="profile-data-more-link"><a href="/essays/">View Essays →</a></p>
-        <script src="/js/profile-sections.js?v=20261208-talk-photos" defer></script>
+        <script src="/js/profile-sections.js?v=20261219-rvg-tight" defer></script>
     design:
       columns: '1'
 
