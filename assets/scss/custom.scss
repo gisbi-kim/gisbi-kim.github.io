@@ -2852,7 +2852,7 @@ body:not(.ssi-paper-page) .page-body {
 }
 
 #navbar-main .container-xl {
-  width: min(1320px, calc(100% - 36px));
+  width: calc(100% - 36px);
   max-width: 1320px;
   padding-left: 0;
   padding-right: 0;
@@ -2961,7 +2961,7 @@ section#about.home-section > .container {
   max-width: 1320px;
   padding-left: 0;
   padding-right: 0;
-  width: min(1320px, calc(100% - 36px));
+  width: calc(100% - 36px);
 }
 
 section#about.home-section > .container > .row {
@@ -3300,7 +3300,7 @@ section.home-section:not(#about) > .container {
   max-width: 1320px;
   padding-left: 0;
   padding-right: 0;
-  width: min(1320px, calc(100% - 36px));
+  width: calc(100% - 36px);
 }
 
 section.home-section:not(#about) > .container > .row {
@@ -4101,7 +4101,7 @@ body:not(.ssi-paper-page) .page-footer > .container {
   max-width: 1320px;
   padding-left: 0;
   padding-right: 0;
-  width: min(1320px, calc(100% - 36px));
+  width: calc(100% - 36px);
 }
 
 body:not(.ssi-paper-page) footer.site-footer {
@@ -4217,7 +4217,7 @@ body.dark .profile-data-year-group-hint {
   section#about.home-section > .container,
   section.home-section:not(#about) > .container,
   body:not(.ssi-paper-page) .page-footer > .container {
-    width: min(100% - 24px, 1320px);
+    width: calc(100% - 24px);
   }
 
   #about .col-lg-8 > .row {
