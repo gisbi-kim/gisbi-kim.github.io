@@ -1103,6 +1103,12 @@
           "Title": "2026 하반기 Physical AI 동향",
           "Description": "A Korean trend report on Physical AI through July 2026, focused on closed-loop systems that verify outcomes and recover from failure.",
           "Link": "https://gisbi-kim.github.io/physical-ai-trends-2026/physical-ai-trends-2026.pdf"
+        },
+        {
+          "Title": "방산혁신기업 100 아카이브 (Defense Innovation 100)",
+          "Description": "An interactive Korean explorer for all 102 companies selected across Cohorts 1–5 (2022–2026) of DAPA's Defense Innovation 100 program, with multi-tag AND/OR filtering, Korea regional map, revenue/headcount/funding sorting, and verified company and news links.",
+          "Link": "https://gisbi-kim.github.io/defense-innovation-100/",
+          "GitHub": "https://github.com/gisbi-kim/defense-innovation-100"
         }
       ]
     },
