@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대형 테이블 이론(The Big Table Theory) — APRL 연구 전략 및 학생 지도 브리프</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8f9fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f4f8;
+      --bg-accent-soft: #eef4fa;
+      --bg-warm-soft: #fdf8ef;
+      --bg-teal-soft: #eef8f6;
+      --ink-primary: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #6b7280;
+      --navy: #16324f;
+      --navy-mid: #234b73;
+      --teal: #0f766e;
+      --amber: #b45309;
+      --crimson: #991b1b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy), var(--teal));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Layout Shell */
+    .page-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-brand {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-brand span.tag {
+      background: var(--bg-accent-soft);
+      color: var(--navy);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.68rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-list a {
+      display: block;
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border-left: 2px solid transparent;
+      transition: all 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .toc-list a:hover {
+      color: var(--navy);
+      background: var(--bg-subtle);
+    }
+
+    .toc-list a.active {
+      color: var(--navy);
+      font-weight: 600;
+      background: var(--bg-accent-soft);
+      border-left-color: var(--navy);
+    }
+
+    .sidebar-actions {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: var(--bg-accent-soft);
+    }
+
+    /* Main Content Column */
+    .main-doc {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    /* Editorial Header */
+    .doc-header {
+      background: linear-gradient(135deg, #10253c 0%, #1b3b5c 100%);
+      color: #ffffff;
+      padding: 44px 48px 38px;
+      position: relative;
+    }
+
+    .doc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 14px;
+    }
+
+    .doc-eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 18px;
+      height: 2px;
+      background: #60a5fa;
+    }
+
+    .doc-title {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .doc-subtitle {
+      font-size: 1.04rem;
+      color: #dbeafe;
+      font-weight: 400;
+      max-width: 740px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .meta-item strong {
+      color: #ffffff;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    /* Inner Body Padding */
+    .doc-body {
+      padding: 40px 48px 56px;
+    }
+
+    /* Source Citation Box */
+    .source-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin-bottom: 34px;
+      font-size: 0.88rem;
+    }
+
+    .source-box-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .source-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      color: var(--ink-secondary);
+    }
+
+    .source-list a {
+      color: var(--navy-mid);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .source-list a:hover {
+      color: var(--teal);
+    }
+
+    .source-note {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Executive Thesis Banner */
+    .thesis-banner {
+      background: var(--bg-accent-soft);
+      border: 1px solid #cddff2;
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      margin-bottom: 42px;
+    }
+
+    .thesis-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .thesis-banner p {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.65;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 52px;
+      scroll-margin-top: 24px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 22px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--bg-teal-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 26px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 13px;
+      color: var(--ink-secondary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Translation Essay Styling */
+    .essay-card {
+      background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+    }
+
+    .essay-subhead {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 24px;
+      margin-bottom: 10px;
+      padding-left: 11px;
+      border-left: 3px solid var(--teal);
+    }
+
+    .essay-subhead:first-child {
+      margin-top: 0;
+    }
+
+    .essay-card p {
+      font-size: 0.96rem;
+      line-height: 1.82;
+      color: #27303f;
+    }
+
+    .dialogue-box {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: 0.93rem;
+      color: var(--ink-primary);
+      border-left: 3px solid var(--navy-mid);
+    }
+
+    .pull-quote {
+      margin: 22px 0;
+      padding: 18px 24px;
+      background: var(--bg-warm-soft);
+      border-left: 4px solid var(--amber);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.65;
+    }
+
+    .counter-card {
+      margin-top: 22px;
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--navy-mid);
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+    }
+
+    .counter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .counter-author {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.96rem;
+    }
+
+    .counter-author a {
+      color: var(--navy-mid);
+      text-decoration: none;
+    }
+
+    .counter-author a:hover {
+      text-decoration: underline;
+    }
+
+    .counter-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: var(--bg-card);
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 12px 15px;
+      font-size: 0.84rem;
+      letter-spacing: 0.01em;
+    }
+
+    tbody td {
+      padding: 11px 15px;
+      border-top: 1px solid var(--border);
+      color: var(--ink-secondary);
+      vertical-align: top;
+      line-height: 1.58;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #fafbfc;
+    }
+
+    tbody td:first-child {
+      font-weight: 650;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    /* Mechanism 2x2 Grid */
+    .mech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 20px 0 26px;
+    }
+
+    .mech-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mech-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: var(--bg-teal-soft);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .mech-card h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .mech-card p,
+    .mech-card li {
+      font-size: 0.89rem;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+    }
+
+    .mech-card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* SVG Diagram Containers */
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px 16px;
+      margin: 22px 0 28px;
+      text-align: center;
+    }
+
+    .diagram-caption {
+      margin-top: 10px;
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      text-align: left;
+      border-top: 1px solid var(--border);
+      padding-top: 9px;
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Rhetoric List */
+    .rhetoric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+
+    .rhetoric-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* APRL Core Question Box */
+    .research-question-box {
+      background: linear-gradient(135deg, #0f2942 0%, #154259 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 26px 30px;
+      margin: 22px 0 28px;
+    }
+
+    .rq-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5eead4;
+      margin-bottom: 10px;
+    }
+
+    .rq-en {
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.48;
+      color: #ffffff;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .rq-ko {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    /* 7 Pillars Grid */
+    .pillar-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 16px;
+      margin: 16px 0 22px;
+    }
+
+    .pillar-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--navy);
+      color: #ffffff;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Callouts */
+    .callout-teal {
+      background: var(--bg-teal-soft);
+      border: 1px solid #b5e0d8;
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 18px 0;
+    }
+
+    .callout-teal strong {
+      color: #0d5c56;
+    }
+
+    .callout-warn {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--crimson);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      margin: 18px 0;
+    }
+
+    .callout-warn strong {
+      color: var(--crimson);
+    }
+
+    /* Three Conditions */
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .cond-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--teal);
+      border-radius: var(--radius-md);
+      padding: 18px 18px;
+    }
+
+    .cond-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .cond-card h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .cond-card p {
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      line-height: 1.56;
+    }
+
+    /* Discussion Questions for Students */
+    .seminar-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      margin-top: 26px;
+    }
+
+    .seminar-box h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .seminar-q {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .seminar-q li {
+      padding-left: 16px;
+      border-left: 3px solid var(--navy-mid);
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+    }
+
+    .seminar-q li strong {
+      color: var(--ink-primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Footer */
+    .doc-footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      padding: 22px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Toggle helper */
+    .collapse-btn {
+      background: var(--bg-accent-soft);
+      color: var(--navy);
+      border: 1px solid #cbdcf0;
+      border-radius: var(--radius-sm);
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      margin-left: auto;
+    }
+
+    .collapse-btn:hover {
+      background: #dceaf8;
+    }
+
+    .is-collapsed {
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .page-shell {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px 16px 60px;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .toc-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .toc-list a {
+        border-left: none;
+        border: 1px solid var(--border);
+        padding: 5px 10px;
+      }
+
+      .sidebar-actions {
+        flex-direction: row;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .doc-header {
+        padding: 30px 22px 26px;
+      }
+
+      .doc-title {
+        font-size: 1.65rem;
+      }
+
+      .doc-body {
+        padding: 26px 20px 36px;
+      }
+
+      .essay-card {
+        padding: 20px 18px;
+      }
+
+      .mech-grid,
+      .pillar-list,
+      .cond-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .doc-footer {
+        padding: 18px 20px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 11pt;
+      }
+
+      .progress-bar,
+      .sidebar,
+      .collapse-btn {
+        display: none !important;
+      }
+
+      .page-shell {
+        display: block;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .main-doc {
+        border: none;
+        box-shadow: none;
+      }
+
+      .doc-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .is-collapsed {
+        display: block !important;
+      }
+
+      section {
+        break-inside: avoid-page;
+      }
+
+      .mech-card,
+      .table-wrap,
+      .diagram-box,
+      .research-question-box {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <div class="page-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" aria-label="문서 목차">
+      <div class="sidebar-brand">
+        <span>DGIST APRL</span>
+        <span class="tag">Lab Brief</span>
+      </div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#sec-translation">01. 원문 번역 &amp; 반론</a></li>
+        <li><a href="#sec-metaphor">02. 비유 해독과 핵심 구조</a></li>
+        <li><a href="#sec-mechanisms">03. 4가지 사회·경제 메커니즘</a></li>
+        <li><a href="#sec-robotics">04. 왜 유독 로보틱스인가</a></li>
+        <li><a href="#sec-debate">05. 원글 vs 반론 시간 척도</a></li>
+        <li><a href="#sec-aprl">06. APRL이 직접 차릴 테이블</a></li>
+        <li><a href="#sec-caution">07. 경계할 점 &amp; 세미나 질문</a></li>
+      </ul>
+      <div class="sidebar-actions">
+        <button class="btn-action" type="button" onclick="window.print()">PDF 저장 / 인쇄</button>
+      </div>
+    </aside>
+
+    <!-- Main Editorial Document -->
+    <main class="main-doc">
+      <header class="doc-header">
+        <div class="doc-eyebrow">APRL Research Strategy &amp; Student Mentoring Brief</div>
+        <h1 class="doc-title">대형 테이블 이론 (The Big Table Theory)</h1>
+        <p class="doc-subtitle">
+          AI·로보틱스 패러다임 전환기에 권력과 자원이 어떻게 재분배되는가 — VLA 종말론·World Model·Physical AI 논쟁의 사회학적 배경과 APRL의 장기 전략
+        </p>
+        <div class="meta-strip">
+          <div class="meta-item"><strong>소속</strong> DGIST APRL (Autonomy &amp; Perceptual Robotics Lab)</div>
+          <div class="meta-item"><strong>원문 게시</strong> 2026.12.18 (X / 중국어)</div>
+          <div class="meta-item"><strong>반론 게시</strong> 2026.12.19 (Zhipeng Wang)</div>
+          <div class="meta-item"><strong>용도</strong> 대학원생 지도 및 랩 세미나 리딩 노트</div>
+        </div>
+      </header>
+
+      <div class="doc-body">
+        <!-- Source References -->
+        <div class="source-box">
+          <div class="source-box-title">Primary Sources &amp; Citation Links</div>
+          <ul class="source-list">
+            <li>
+              <strong>원문 (「큰 상 이론 / 대형 테이블 이론」):</strong>
+              X(Twitter) 중국어 원문 (2026.12.18 22:03 KST · 조회 3.5만 · 리포스트 67 · 좋아요 519 · 북마크 240) —
+              <a href="https://x.com/search?q=%E5%A4%A7%E6%A1%8C%E7%90%86%E8%AE%BA&f=live" target="_blank" rel="noopener noreferrer">X에서 원문 검색 (&ldquo;大桌理论&rdquo;)</a>
+            </li>
+            <li>
+              <strong>반론 (Zhipeng Wang):</strong>
+              <a href="https://x.com/PKUWZP" target="_blank" rel="noopener noreferrer">Zhipeng Wang (@PKUWZP) X 프로필</a> ·
+              <a href="https://x.com/search?q=from%3APKUWZP%20RSI&f=live" target="_blank" rel="noopener noreferrer">해당 반론 스레드 검색</a>
+              (2026.12.19 04:24 KST · 조회 1천 · 좋아요 12)
+            </li>
+          </ul>
+          <div class="source-note">
+            ※ 원문 캡처 상단의 작성자 핸들 및 개별 트윗 ID가 생략되어 있어, 확인되지 않은 status URL을 임의로 추정하지 않고 검증된 <code>@PKUWZP</code> 프로필 링크와 X 검색 링크를 연결하였다. 원글 직링크 확보 시 위 <code>href</code>만 교체하면 된다. 아래 번역은 캡처된 기계번역을 바탕으로 문맥과 비유를 살려 윤문한 것이다.
+          </div>
+        </div>
+
+        <!-- Executive Thesis -->
+        <div class="thesis-banner">
+          <div class="thesis-label">Core Takeaway for Researchers</div>
+          <p>
+            세계적인 연구자가 되기 위해서는 <strong>주어진 문제를 세계에서 가장 잘 푸는 능력</strong>뿐만 아니라,
+            <strong>앞으로 세계의 연구자들이 어떤 문제를 풀게 될 것인지를 정의하는 능력(Agenda-Setting)</strong>이 필요하다.
+            지금 AI·로보틱스 업계에서 벌어지는 조급한 창업과 &lsquo;기존 패러다임 종말론&rsquo;은 단순한 기술 논쟁을 넘어, 누가 다음 10년의 테이블을 차릴 것인가를 둘러싼 권력 재분배 현상이다.
+          </p>
+        </div>
+
+        <!-- SECTION 01: Translation & Counterargument -->
+        <section id="sec-translation">
+          <div class="section-header">
+            <span class="section-num">01</span>
+            <h2>다듬은 원문 번역 및 Zhipeng Wang의 반론</h2>
+            <button class="collapse-btn" type="button" id="toggleEssayBtn" aria-expanded="true">본문 접기</button>
+          </div>
+
+          <div id="essayWrapper">
+            <article class="essay-card">
+              <div class="essay-subhead">서론 — 대형 테이블 이론(The Big Table Theory)</div>
+              <p>
+                최근 하나의 이론을 생각하고 있다. 일단 이것을 <strong>「대형 테이블 이론」</strong>이라고 불러보겠다.
+                이 이론은 최근 AI 업계에서 벌어지고 있는 온갖 광기 어린 현상을 설명할 수 있을 것 같다. 이를테면 왜 유독 Embodied AI 분야에서 이런 기이한 현상들이 나타나는가 하는 문제 말이다.
+              </p>
+
+              <div class="essay-subhead">과거에는 테이블과 테이블 사이에 사다리가 있었다</div>
+              <p>
+                세상에는 수많은 테이블이 존재한다. 최상위 학회에 논문을 발표하면 그 학계의 테이블에 앉을 수 있다. 예전에는 최상위 학회 논문 몇 편만 있어도 빅테크 기업으로부터 입사 제안을 받아 빅테크의 테이블에 앉을 수 있었다. 빅테크에서 영향력 있는 프로젝트를 몇 개 수행하고 인맥을 쌓으면, 투자금을 유치해 창업하고 자본의 테이블에 앉을 수도 있었다.
+              </p>
+              <p>
+                각 테이블에는 저마다의 게임 규칙이 있었지만, 테이블과 테이블 사이에는 서로 연결되는 통로가 존재했다. 나는 이것이 지난 십수 년 동안 지방의 작은 도시에서 오로지 공부만 하며 성장해 온 사람들이 심리적 안정을 유지할 수 있었던 중요한 이유 중 하나라고 생각한다. 지금 자신이 앉아 있는 테이블이 아무리 작더라도, 다음 테이블로 올라가려면 무엇을 해야 하는지 대략은 알고 있었기 때문이다.
+              </p>
+
+              <div class="essay-subhead">그런데 이제 테이블 사이의 통로가 사라지고 있다</div>
+              <p>
+                최근 들어 매우 흥미로운 현상이 나타났다. 테이블은 여전히 존재한다. 그러나 테이블과 테이블을 연결하던 통로가 점점 사라지고 있다. 파운데이션 모델(Foundation Model)이라는 테이블을 예로 들어보자. 나는 이 분야의 미래를 상당히 비관적으로 바라보고 있다. 지금 이 순간 파운데이션 모델 개발의 핵심 테이블에 앉아 있지 않다면, 어쩌면 평생 그 자리에 앉을 기회를 얻지 못할 수도 있다. 왜냐하면 현재 파운데이션 모델을 만드는 사람들이 새로운 인력을 채용할 때, 이미 파운데이션 모델을 만들어본 사람을 원하기 때문이다.
+              </p>
+              <div class="dialogue-box">
+                당신이 최상위 학회에 논문을 열 편이나 발표했다고 해보자. 그들은 묻는다. <strong>&ldquo;대규모 사전학습에 참여해본 경험이 있으신가요?&rdquo;</strong><br />
+                당신이 바로 그 경험을 쌓기 위해 이곳에 지원했다고 대답하면, 그들은 다시 묻는다. <strong>&ldquo;그래서 이전에 참여해본 경험은 있으신가요?&rdquo;</strong>
+              </div>
+              <p>
+                그런데 정작 지금 그 테이블에 앉아 있는 사람들 중 상당수는 처음 그 자리에 앉았을 당시 파운데이션 모델을 만들어본 경험이 없었다. 그들은 그저 테이블이 처음 차려졌을 때 우연히 그곳에 있었을 뿐이다.
+              </p>
+
+              <div class="essay-subhead">먼저 자리를 차지한 사람은 진입장벽까지 높일 수 있다</div>
+              <p>
+                더욱 곤란한 점은 이미 테이블에 앉아 있는 사람들이 그 테이블이 제공하는 자원을 활용해 다른 사람들의 진입장벽을 계속 높일 수 있다는 것이다. 당신이 대학에서 어떻게든 GPU 여덟 장을 확보해 실험하려고 애쓰고 있을 때, 그들은 이미 수천 장의 GPU를 사용하면서 대학에서는 아무리 노력해도 얻기 어려운 경험을 축적하고 있다. 불과 2년 전만 해도 당신과 그 사람은 같은 학회, 같은 세션에서 나란히 포스터를 발표하고 있었을지도 모른다. 그런데 2년이 지난 지금, 그는 당신을 평가하는 면접관이 되어 있다. 그리고 당신은 이제 그가 진행하는 채용의 서류 심사조차 통과하지 못한다.
+              </p>
+
+              <div class="essay-subhead">그렇다면 내가 직접 테이블을 차리면 되지 않을까?</div>
+              <p>
+                이러한 상황에서 어떤 사람들은 자신이 원래 앉아 있던 테이블에서 계속 경쟁하기로 한다. 어떤 사람들은 무슨 수를 써서라도 다른 사람의 테이블에 끼어들려고 한다. 그러다 좀 더 영리한 사람들은 한 가지 사실을 깨닫는다. <em>&ldquo;내가 왜 굳이 당신의 테이블에 앉아야 하지? 그냥 내가 직접 새로운 테이블을 차리면 되잖아.&rdquo;</em>
+              </p>
+              <p>
+                나는 이것이 최근 사람들이 그토록 열심히 새로운 연구 방향을 정의하고, 새로운 패러다임을 제시하고, 무엇이 차세대 모델인지를 선언하는 이유 중 하나라고 생각한다. 새로운 테이블을 만드는 데에는 엄청난 장점이 있다. 기존 테이블에서 쌓아온 경력 중 자신에게 유리한 것만 선택적으로 계승할 수 있다. 좌석 배치를 처음부터 다시 정할 수 있다. 심지어 누가 이 테이블에 앉을 자격이 있는지까지 자신이 결정할 수 있다.
+              </p>
+
+              <div class="essay-subhead">새로운 테이블을 만들려면 사람들의 믿음이 필요하다</div>
+              <p>
+                물론 새로운 테이블을 차리는 데에도 한 가지 문제가 있다. 사람들에게 자신이 만든 테이블이 앞으로 거대한 테이블이 될 것이라는 믿음을 심어주어야 한다. 가장 이상적인 상황은 투자자들이 돈을 들고 찾아오고, 업계의 거물들이 자리에 앉으러 오며, 젊은 인재들이 그 자리에 들어가기 위해 줄을 서는 것이다. 이때부터는 이야기를 만들어내고, 사람들을 조직하고, 영향력 있는 인물들을 끌어들이고, 분위기를 조성하는 능력이 모두 매우 중요해진다.
+              </p>
+
+              <div class="essay-subhead">왜 하필 Embodied AI에서 이런 현상이 벌어지는가?</div>
+              <p>
+                파운데이션 모델이라는 거대한 테이블이 이미 한 차례 차려졌기 때문이다. 사람들은 그 테이블에 가장 먼저 앉았던 사람들이 불과 몇 년 만에 무엇을 얻었는지 직접 목격했다. 그리고 뒤늦게 도착한다는 것이 얼마나 큰 대가를 수반하는지도 깨달았다. 지금 Embodied AI라는 테이블에는 아직 음식조차 나오지 않았다. 심지어 이 잔치가 제대로 열릴 수 있을지조차 확실하지 않다. 그런데 사람들은 벌써부터 상석을 차지하기 위해 서로 달려들고 있다.
+              </p>
+
+              <div class="essay-subhead">박사학위를 받는 데에는 5년이 걸리지만, 자리는 6개월 만에 찰 수 있다</div>
+              <p>
+                예전에는 일부 사람들이 왜 그렇게 조급해하는지 이해하지 못했다. 스무 살을 갓 넘긴 나이부터 반드시 CEO나 공동창업자, 최고과학자(Chief Scientist)가 되어야 하는 것처럼 행동했고, 학부를 졸업하기도 전에 업계에서 자신의 자리를 확보하려고 했다. 그러다 문득 이런 생각이 들었다. 박사학위를 취득하는 데에는 5년이 걸린다. 하지만 앞으로 10년간 업계의 방향을 결정할 테이블은 불과 6개월 만에 모든 자리가 차버릴 수도 있다. 착실하게 박사과정을 밟아 학위를 마칠 무렵이면, 한때 당신과 같은 강의실에서 수업을 듣던 친구들이 이미 업계의 선배가 되어 당신에게 커리어 조언을 해주고 있을지도 모른다.
+              </p>
+              <div class="pull-quote">
+                가장 불안한 것은 이전 세대가 성공했던 경로를 충실하게 따라가고, 심지어 모든 단계에서 그들이 당시 해냈던 것보다 더 뛰어난 성과를 거두더라도, 결국 그들과 같은 테이블에 앉을 자격조차 얻지 못할 수 있다는 것이다.<br />
+                그래서 이제 사람들은 더 이상 기다리려 하지 않는다. 테이블이 있다면 일단 자리를 차지한다. 테이블이 없다면 직접 만든다. 그 테이블에 앉을 수 없다면, 아예 다른 테이블을 새로 차린다.
+              </div>
+            </article>
+
+            <!-- Counterargument Card -->
+            <div class="counter-card">
+              <div class="counter-header">
+                <div class="counter-author">
+                  반론: <a href="https://x.com/PKUWZP" target="_blank" rel="noopener noreferrer">Zhipeng Wang (@PKUWZP)</a>
+                </div>
+                <span class="counter-badge">2026.12.19 04:24 KST</span>
+              </div>
+              <p>
+                &ldquo;내가 하고 싶은 말은 현재 파운데이션 모델 업계에서 사람들이 누리고 있는 주도권 역시 그리 오래가지는 못할 것이라는 점이다. 모델 학습 방법론과 노하우(레시피)가 점차 성숙함에 따라, 2027년에는 훨씬 더 많은 주체가 매우 뛰어난 모델을 학습시킬 수 있게 될 것이다. 그렇게 되면 기존 인력들이 누리던 희소성 프리미엄은 크게 하락할 것이다.
+              </p>
+              <p>
+                <strong>RSI(Recursive Self-Improvement, 재귀적 자기개선)</strong>가 점차 그 테이블에 앉아 있는 사람들을 대체하게 될 것이다. 그러니 지금 그 테이블에 앉아 있는 사람들도 너무 기뻐하지는 마라. 머지않아 당신들 역시 갈 곳이 없어질 수 있다. 이 업계란 결국 누군가의 시대가 저물면 다른 누군가의 시대가 찾아오는 곳이다. 그뿐이다.&rdquo;
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 02: Metaphor Decoding -->
+        <section id="sec-metaphor">
+          <div class="section-header">
+            <span class="section-num">02</span>
+            <h2>이 글의 진짜 핵심 — &lsquo;테이블&rsquo; 비유 해독</h2>
+          </div>
+
+          <p>
+            표면적으로는 AI 업계의 커리어 불안에 관한 에세이지만, 본질적으로는 <strong>기술 패러다임 전환기에 권력과 자원이 어떻게 재분배되는가</strong>를 다루는 구조 분석이다. 과거에는 개인의 실적을 꾸준히 쌓으면 다음 단계로 올라갈 수 있다는 선형적 믿음이 작동했다면, 지금은 <strong>어느 시점에 어느 생태계에 진입했는지</strong>가 이후 역량 축적 자체를 결정하는 비선형 구조로 바뀌고 있다.
+          </p>
+
+          <!-- SVG Diagram 1: Structural Shift -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="과거의 선형 사다리 구조와 현재의 단절 및 새 테이블 창설 비교">
+              <defs>
+                <marker id="arrowNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#16324f" />
+                </marker>
+                <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                </marker>
+              </defs>
+
+              <!-- Top Row: Past -->
+              <text x="16" y="24" font-size="12" font-weight="700" fill="#16324f" font-family="Pretendard, sans-serif">PAST · 선형적 이동 통로(사다리)가 작동하던 시대</text>
+              <rect x="16" y="38" width="165" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.4" />
+              <text x="98" y="61" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">학계 테이블</text>
+              <text x="98" y="79" text-anchor="middle" font-size="10.5" fill="#64748b">탑 학회 논문 축적</text>
+
+              <line x1="186" y1="64" x2="254" y2="64" stroke="#16324f" stroke-width="1.8" marker-end="url(#arrowNavy)" />
+              <text x="220" y="56" text-anchor="middle" font-size="10" fill="#475569">실적 연동</text>
+
+              <rect x="262" y="38" width="185" height="52" rx="8" fill="#eef4fa" stroke="#234b73" stroke-width="1.4" />
+              <text x="354" y="61" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16324f">빅테크 테이블</text>
+              <text x="354" y="79" text-anchor="middle" font-size="10.5" fill="#475569">핵심 프로젝트 · 네트워크</text>
+
+              <line x1="452" y1="64" x2="520" y2="64" stroke="#16324f" stroke-width="1.8" marker-end="url(#arrowNavy)" />
+              <text x="486" y="56" text-anchor="middle" font-size="10" fill="#475569">투자 유치</text>
+
+              <rect x="528" y="38" width="185" height="52" rx="8" fill="#16324f" />
+              <text x="620" y="61" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">자본 · 창업 테이블</text>
+              <text x="620" y="79" text-anchor="middle" font-size="10.5" fill="#cbd5e1">산업 리더십 확보</text>
+
+              <!-- Divider -->
+              <line x1="16" y1="112" x2="804" y2="112" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4" />
+
+              <!-- Bottom Row: Present -->
+              <text x="16" y="136" font-size="12" font-weight="700" fill="#991b1b" font-family="Pretendard, sans-serif">NOW · 통로의 단절(사회적 폐쇄)과 새로운 테이블 창설 경쟁</text>
+
+              <rect x="16" y="152" width="165" height="62" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" />
+              <text x="98" y="178" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">기존 학계 테이블</text>
+              <text x="98" y="198" text-anchor="middle" font-size="10.5" fill="#64748b">소규모 GPU · 논문 경쟁</text>
+
+              <!-- Blocked Barrier -->
+              <line x1="186" y1="183" x2="225" y2="183" stroke="#991b1b" stroke-width="1.8" stroke-dasharray="3 3" />
+              <rect x="228" y="156" width="54" height="54" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" />
+              <text x="255" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">폐쇄</text>
+              <text x="255" y="196" text-anchor="middle" font-size="9.5" fill="#b91c1c">경험 장벽</text>
+
+              <rect x="296" y="152" width="205" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4" />
+              <text x="398" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7f1d1d">기존 Foundation Model</text>
+              <text x="398" y="197" text-anchor="middle" font-size="10.5" fill="#991b1b">수천 GPU 독점 · 선점자 우위</text>
+
+              <!-- Bypass arrow to New Table -->
+              <path d="M 98 214 L 98 236 L 660 236 L 660 219" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrowTeal)" />
+              <text x="398" y="231" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">우회 전략: 직접 새로운 의제·패러다임·좌석 규칙 정의</text>
+
+              <rect x="530" y="152" width="272" height="62" rx="8" fill="#eef8f6" stroke="#0f766e" stroke-width="1.8" />
+              <text x="666" y="177" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f766e">신규 테이블 창설 (Agenda-Setting)</text>
+              <text x="666" y="197" text-anchor="middle" font-size="10.5" fill="#115e59">Embodied AI · World Model · Lifelong Memory</text>
+            </svg>
+            <div class="diagram-caption">
+              <strong>그림 1.</strong> 기존 선형 경력 사다리의 단절과 신규 테이블 창설로의 전략 전환 구조.
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 24%;">비유 표현</th>
+                  <th>연구·산업 생태계에서의 실제 의미</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>테이블</td>
+                  <td>하나의 독립된 연구·산업 생태계</td>
+                </tr>
+                <tr>
+                  <td>테이블에 앉는다</td>
+                  <td>해당 생태계의 핵심 참여자(Insider)가 된다</td>
+                </tr>
+                <tr>
+                  <td>상석 (주인 자리)</td>
+                  <td>창업자, 핵심 연구 리더, 분야의 개척자</td>
+                </tr>
+                <tr>
+                  <td>음식</td>
+                  <td>해당 생태계가 만들어낼 미래의 경제적·학술적 가치</td>
+                </tr>
+                <tr>
+                  <td>테이블 사이의 통로</td>
+                  <td>논문·실적 축적을 통해 상위 생태계로 이동하는 계층 이동 경로</td>
+                </tr>
+                <tr>
+                  <td>자리 배치</td>
+                  <td>연구자·기관 간의 위상과 영향력, 권력 관계</td>
+                </tr>
+                <tr>
+                  <td>새로운 테이블</td>
+                  <td>새롭게 정의된 연구 분야, 문제 설정 및 차세대 패러다임</td>
+                </tr>
+                <tr>
+                  <td>손님을 모으는 행위</td>
+                  <td>투자 유치, 우수 인재 확보, 워크숍·벤치마크 기반 커뮤니티 형성</td>
+                </tr>
+                <tr>
+                  <td>입장 자격</td>
+                  <td>해당 분야에서 통용되는 핵심 전문성과 인정 경력 기준</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 03: 4 Mechanisms -->
+        <section id="sec-mechanisms">
+          <div class="section-header">
+            <span class="section-num">03</span>
+            <h2>왜 이런 현상이 발생하는가 — 4가지 구조적 메커니즘</h2>
+          </div>
+
+          <p>
+            원글의 관찰은 사회학과 경제학에서 이미 정립된 네 가지 메커니즘이 초대형 컴퓨팅 인프라 시대의 AI 연구와 결합하며 증폭된 결과로 해석할 수 있다.
+          </p>
+
+          <div class="mech-grid">
+            <div class="mech-card">
+              <span class="mech-tag">Mechanism 01</span>
+              <h4>누적 우위 효과 (Matthew Effect)</h4>
+              <p>
+                먼저 기회를 얻은 주체가 대규모 자원을 확보하면서 더 많은 기회를 독식하는 구조다. 출발선에서 비슷한 역량이던 두 연구자라도 한쪽에만 대규모 GPU와 데이터가 주어지면 몇 년 뒤 실제 역량 격차가 벌어진다. <strong>처음에는 우연이었던 진입 시점의 차이가 나중에는 실력의 차이로 고착된다.</strong>
+              </p>
+            </div>
+
+            <div class="mech-card">
+              <span class="mech-tag">Mechanism 02</span>
+              <h4>경로 의존성 (Path Dependence)</h4>
+              <p>
+                과거의 선택과 기술 변곡점이 미래의 선택지를 강하게 제약한다. 연구자의 절대적 우수성과 무관하게, 특정 시점의 패러다임 이동이 과거 축적 경험의 시장 가치를 완전히 다르게 재평가한다.
+              </p>
+            </div>
+
+            <div class="mech-card">
+              <span class="mech-tag">Mechanism 03</span>
+              <h4>사회적 폐쇄 (Social Closure)</h4>
+              <p>
+                이미 내부에 속한 집단이 진입 자격 기준을 통제해 외부인의 접근을 차단한다. &ldquo;대규모 모델 학습 경험자만 채용한다&rdquo;와 &ldquo;경험을 쌓으려면 먼저 그 팀에 들어가야 한다&rdquo;가 맞물려 <strong>자격을 얻기 위해 자격이 필요한 순환 장벽</strong>이 형성된다.
+              </p>
+            </div>
+
+            <div class="mech-card">
+              <span class="mech-tag">Mechanism 04 · 연구자 핵심</span>
+              <h4>의제 설정 권력 (Agenda-Setting Power)</h4>
+              <p>새로운 분야를 개척하는 주체는 연구 경쟁의 규칙 자체를 설계할 권한을 갖는다.</p>
+              <ul>
+                <li>무엇이 중요한 연구 문제이며, 무엇이 해결 기준인가?</li>
+                <li>어떤 데이터셋과 평가 지표로 성능을 측정할 것인가?</li>
+                <li>어떤 논문을 시초로 인용하고, 누구를 전문가로 인정할 것인가?</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SVG Diagram 2: Matthew Effect Loop -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="누적 우위 효과 순환 루프 다이어그램">
+              <defs>
+                <marker id="loopArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#234b73" />
+                </marker>
+                <marker id="loopBack" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e" />
+                </marker>
+              </defs>
+
+              <!-- Nodes -->
+              <rect x="14" y="42" width="115" height="58" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" />
+              <text x="71" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">초기 핵심</text>
+              <text x="71" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">프로젝트 참여</text>
+
+              <line x1="129" y1="71" x2="152" y2="71" stroke="#234b73" stroke-width="1.8" marker-end="url(#loopArrow)" />
+
+              <rect x="158" y="42" width="118" height="58" rx="8" fill="#eef4fa" stroke="#16324f" stroke-width="1.6" />
+              <text x="217" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">대규모 GPU ·</text>
+              <text x="217" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">독점 데이터 확보</text>
+
+              <line x1="276" y1="71" x2="299" y2="71" stroke="#234b73" stroke-width="1.8" marker-end="url(#loopArrow)" />
+
+              <rect x="305" y="42" width="115" height="58" rx="8" fill="#eef4fa" stroke="#234b73" stroke-width="1.4" />
+              <text x="362" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">희소한 실전</text>
+              <text x="362" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">연구 경험 축적</text>
+
+              <line x1="420" y1="71" x2="443" y2="71" stroke="#234b73" stroke-width="1.8" marker-end="url(#loopArrow)" />
+
+              <rect x="449" y="42" width="108" height="58" rx="8" fill="#eef4fa" stroke="#234b73" stroke-width="1.4" />
+              <text x="503" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">논문 · 업계</text>
+              <text x="503" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">인지도 상승</text>
+
+              <line x1="557" y1="71" x2="580" y2="71" stroke="#234b73" stroke-width="1.8" marker-end="url(#loopArrow)" />
+
+              <rect x="586" y="42" width="108" height="58" rx="8" fill="#eef8f6" stroke="#0f766e" stroke-width="1.4" />
+              <text x="640" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">우수 인재 ·</text>
+              <text x="640" y="84" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">투자금 유입</text>
+
+              <line x1="694" y1="71" x2="714" y2="71" stroke="#234b73" stroke-width="1.8" marker-end="url(#loopArrow)" />
+
+              <rect x="720" y="42" width="88" height="58" rx="8" fill="#16324f" />
+              <text x="764" y="67" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">더 큰 규모</text>
+              <text x="764" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">프로젝트 주도</text>
+
+              <!-- Reinforcing Feedback Arc -->
+              <path d="M 764 100 L 764 148 L 217 148 L 217 106" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#loopBack)" />
+              <rect x="385" y="135" width="212" height="26" rx="13" fill="#eef8f6" stroke="#0f766e" stroke-width="1.2" />
+              <text x="491" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">자기강화 피드백 (진입장벽 상승)</text>
+            </svg>
+            <div class="diagram-caption">
+              <strong>그림 2.</strong> 누적 우위 효과(Matthew Effect)의 자기강화 루프 — 초기 참여 기회가 인프라·경험·자본을 거쳐 구조적 해자로 전환된다.
+            </div>
+          </div>
+
+          <h3>경로 의존성 사례 비교 (2021~2027)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 14%;">시점</th>
+                  <th style="width: 43%;">연구자 A (기존 트랙)</th>
+                  <th style="width: 43%;">연구자 B (신규 테이블 초기 진입)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2021</td>
+                  <td>Vision Transformer 연구 수행</td>
+                  <td>대규모 언어모델(LLM) 사전학습 참여</td>
+                </tr>
+                <tr>
+                  <td>2023</td>
+                  <td>CVPR 등 최상위 학회 논문 다수 발표</td>
+                  <td>대규모 LLM 사전학습 및 스케일링 실전 경험 확보</td>
+                </tr>
+                <tr>
+                  <td>2025</td>
+                  <td>학계에서 우수한 연구자로 성장</td>
+                  <td>빅테크 대규모 모델 개발팀 리더</td>
+                </tr>
+                <tr>
+                  <td>2027</td>
+                  <td>파운데이션 모델 분야 진입 시도 (경험 장벽 직면)</td>
+                  <td>파운데이션 모델 스타트업 공동창업</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SECTION 04: Why Robotics / Embodied AI -->
+        <section id="sec-robotics">
+          <div class="section-header">
+            <span class="section-num">04</span>
+            <h2>왜 요즘 로보틱스·Embodied AI에서 유독 이런 일이 벌어지는가?</h2>
+          </div>
+
+          <div class="pull-quote">
+            &ldquo;아직 음식이 나오지도 않았고, 잔치가 열릴지도 모르는데 벌써부터 상석을 차지하려 한다.&rdquo;
+          </div>
+
+          <p>
+            LLM 파운데이션 모델 테이블에서 &lsquo;초기 선점자의 막대한 보상&rsquo;과 &lsquo;후발 진입자의 높은 비용&rsquo;을 모두가 이미 학습했기 때문이다. 그 결과, 현재 로보틱스 생태계에서는 서로 다른 키워드를 앞세워 미래 연구·산업 생태계의 상석을 선점하려는 테이블 창설 경쟁이 동시에 벌어지고 있다.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 30%;">연구 방향 / 키워드</th>
+                  <th>새롭게 정의하려는 테이블</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>VLA</td>
+                  <td>범용 로봇 행동 모델 (Vision-Language-Action)</td>
+                </tr>
+                <tr>
+                  <td>World Model</td>
+                  <td>물리 세계의 동역학 예측과 시뮬레이션</td>
+                </tr>
+                <tr>
+                  <td>Spatial Intelligence</td>
+                  <td>3차원 공간 구조와 기하를 이해하는 범용 지능</td>
+                </tr>
+                <tr>
+                  <td>Physical AI</td>
+                  <td>물리 법칙과 실세계 제약 속에서 작동하는 AI</td>
+                </tr>
+                <tr>
+                  <td>Robot-Use Agent</td>
+                  <td>로봇을 도구(Tool)로 호출·제어하는 범용 에이전트</td>
+                </tr>
+                <tr>
+                  <td>Action-Native Foundation Model</td>
+                  <td>사후 어댑터가 아닌 행동을 처음부터 내재화한 기초모델</td>
+                </tr>
+                <tr>
+                  <td>Lifelong Embodied AI</td>
+                  <td>장기간의 실세계 경험을 지속적으로 축적·갱신하는 지능</td>
+                </tr>
+                <tr>
+                  <td>Embodied Memory</td>
+                  <td>물리 세계에서의 경험을 기억하고 의사결정에 활용하는 지능</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>최근 업계 선언문들의 이중 독해 — 기술적 가설 vs. 전략적 동기</h3>
+          <div class="rhetoric-grid">
+            <div class="rhetoric-pill">&ldquo;VLA는 죽었다.&rdquo;</div>
+            <div class="rhetoric-pill">&ldquo;VLM + Action Head 시대는 끝났다.&rdquo;</div>
+            <div class="rhetoric-pill">&ldquo;World Model이 차세대 AI다.&rdquo;</div>
+            <div class="rhetoric-pill">&ldquo;Computer-Use가 Robot-Use Agent로 확장된다.&rdquo;</div>
+            <div class="rhetoric-pill">&ldquo;로보틱스의 Claude Code 모먼트가 왔다.&rdquo;</div>
+          </div>
+          <p>
+            이러한 강한 선언에는 <strong>기술적 가설</strong>과 <strong>산업적·학술적 이해관계</strong>가 동시에 섞여 있다. 기존 테이블의 가치를 낮춰야 자신이 새로 세우는 테이블의 상대적 가치가 높아지기 때문이다. 물론 저 주장들이 기술적으로 틀렸다는 의미는 아니다. 연구자는 언제나 <strong>① 물리적·알고리즘적 타당성</strong>과 <strong>② 발화자의 전략적 프레이밍 동기</strong>를 분리해서 검증해야 한다.
+          </p>
+        </section>
+
+        <!-- SECTION 05: Debate Comparison -->
+        <section id="sec-debate">
+          <div class="section-header">
+            <span class="section-num">05</span>
+            <h2>원글 vs. Zhipeng Wang 반론 — 서로 다른 시간 척도</h2>
+          </div>
+
+          <p>
+            두 주장은 모순되기보다 <strong>단기~중기 진입 역학</strong>과 <strong>중기~장기 기술 범용화 역학</strong>이라는 서로 다른 시간 척도를 짚고 있다.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 18%;">비교 축</th>
+                  <th style="width: 41%;">원글 (대형 테이블 이론)</th>
+                  <th style="width: 41%;">Zhipeng Wang (@PKUWZP) 반론</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>핵심 주장</td>
+                  <td>먼저 테이블의 자리를 차지하는 것이 결정적이다</td>
+                  <td>먼저 차지한 자리와 프리미엄도 영원하지 않다</td>
+                </tr>
+                <tr>
+                  <td>주요 메커니즘</td>
+                  <td>자원 독점, 누적 우위 효과, 사회적 폐쇄</td>
+                  <td>학습 레시피의 성숙·범용화 및 RSI에 의한 자동화</td>
+                </tr>
+                <tr>
+                  <td>희소성의 원천</td>
+                  <td>대규모 학습 경험, 자본, 컴퓨팅 인프라</td>
+                  <td>새로운 본질적 문제를 발견·정의하는 능력</td>
+                </tr>
+                <tr>
+                  <td>주요 위험</td>
+                  <td>너무 늦게 진입해 통로 자체가 막히는 것</td>
+                  <td>현재의 기술적 우위가 영구히 지속된다고 착각하는 것</td>
+                </tr>
+                <tr>
+                  <td>권장 전략</td>
+                  <td>기존 테이블에 매달리지 말고 새 테이블을 만들어라</td>
+                  <td>다음 테이블로 이동할 수 있는 본질적 역량을 준비하라</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout-teal">
+            <strong>균형 잡힌 평가:</strong> 학습 레시피가 공개되고 범용화되면 단순 &lsquo;학습 경험 프리미엄&rsquo;은 실제로 하락한다. 그러나 레시피가 풀린다고 해서 <strong>대규모 컴퓨팅, 독점적 물리 상호작용 데이터, 현장 배포망, 실제 실패·회복 피드백</strong>까지 동시에 범용화되는 것은 아니다. RSI가 연구자를 전면 대체한다는 전망 역시 아직 강한 가설이다. 핵심은 <strong>희소성의 대상이 계속 이동한다</strong>는 사실이다.
+          </div>
+        </section>
+
+        <!-- SECTION 06: APRL Strategy -->
+        <section id="sec-aprl">
+          <div class="section-header">
+            <span class="section-num">06</span>
+            <h2>APRL 입장에서의 전략 — 우리가 직접 차릴 테이블</h2>
+          </div>
+
+          <p>
+            대학 연구실이 지금부터 수천~수만 장의 GPU를 보유한 빅테크·스타트업과 범용 VLA 사전학습 규모로 정면 경쟁하는 것은 구조적으로 불리하다. 반면, 그동안 APRL이 일관되게 축적해 온 연구 자산은 하나의 선명하고 지속 가능한 새 테이블로 수렴한다.
+          </p>
+
+          <div class="research-question-box">
+            <div class="rq-label">APRL Core Research Agenda</div>
+            <div class="rq-en">
+              &ldquo;How should an embodied agent remember, revise, and use its understanding of a continuously changing world?&rdquo;
+            </div>
+            <div class="rq-ko">
+              지속적으로 변화하는 세계에서 체화된 지능은 자신의 세계 이해를 어떻게 기억하고, 수정하고, 활용해야 하는가?
+              <br />— 이 질문은 특정 VLA 아키텍처가 살아남든 사라지든 향후 10년간 계속 유효하다.
+            </div>
+          </div>
+
+          <!-- SVG Diagram 3: APRL Table Architecture -->
+          <div class="diagram-box">
+            <svg viewBox="0 0 820 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="APRL 기존 연구 자산에서 Lifelong Embodied Memory 테이블로의 통합 아키텍처">
+              <defs>
+                <marker id="aprlArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#16324f" />
+                </marker>
+              </defs>
+
+              <!-- Column 1: Existing Assets -->
+              <text x="115" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">APRL 축적 자산 (Foundations)</text>
+
+              <rect x="14" y="32" width="202" height="48" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+              <text x="115" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">장기 공간 기억 · 갱신</text>
+              <text x="115" y="70" text-anchor="middle" font-size="10" fill="#64748b">Scan Context · MulRan · LT-mapper</text>
+
+              <rect x="14" y="92" width="202" height="48" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+              <text x="115" y="113" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">이종 감각 · 실세계 행동</text>
+              <text x="115" y="130" text-anchor="middle" font-size="10" fill="#64748b">HeLiPR · RealVLN · SocialACT/HINT</text>
+
+              <rect x="14" y="152" width="202" height="48" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3" />
+              <text x="115" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16324f">변화 인지 · 누적 경험</text>
+              <text x="115" y="190" text-anchor="middle" font-size="10" fill="#64748b">AIMS · Oxford Change · Lifelong VLN</text>
+
+              <!-- Converging lines -->
+              <path d="M 216 56 L 265 116" stroke="#16324f" stroke-width="1.5" fill="none" />
+              <path d="M 216 116 L 282 116" stroke="#16324f" stroke-width="1.8" fill="none" marker-end="url(#aprlArrow)" />
+              <path d="M 216 176 L 265 116" stroke="#16324f" stroke-width="1.5" fill="none" />
+
+              <!-- Column 2: The APRL Table -->
+              <rect x="290" y="54" width="234" height="124" rx="12" fill="#16324f" />
+              <text x="407" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5eead4" letter-spacing="0.06em">APRL NEW TABLE</text>
+              <text x="407" y="110" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Lifelong Embodied</text>
+              <text x="407" y="130" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">Memory &amp; Revision</text>
+              <text x="407" y="156" text-anchor="middle" font-size="10.5" fill="#cbd5e1">Remember · Revise · Act</text>
+
+              <!-- Outgoing Arrow -->
+              <line x1="524" y1="116" x2="564" y2="116" stroke="#16324f" stroke-width="1.8" marker-end="url(#aprlArrow)" />
+
+              <!-- Column 3: Ecosystem Building Blocks -->
+              <text x="688" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">생태계 해자 (Table Pillars)</text>
+
+              <rect x="572" y="32" width="234" height="48" rx="7" fill="#eef8f6" stroke="#0f766e" stroke-width="1.4" />
+              <text x="689" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">문제 정의 &amp; 평가 기준</text>
+              <text x="689" y="70" text-anchor="middle" font-size="10" fill="#115e59">엄밀한 정식화 · 효용/부작용 지표</text>
+
+              <rect x="572" y="92" width="234" height="48" rx="7" fill="#eef8f6" stroke="#0f766e" stroke-width="1.4" />
+              <text x="689" y="113" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">장기 시계열 자산 (Time Moat)</text>
+              <text x="689" y="130" text-anchor="middle" font-size="10" fill="#115e59">다년간 실세계 데이터 · 벤치마크</text>
+
+              <rect x="572" y="152" width="234" height="48" rx="7" fill="#eef8f6" stroke="#0f766e" stroke-width="1.4" />
+              <text x="689" y="173" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">개방형 커뮤니티 형성</text>
+              <text x="689" y="190" text-anchor="middle" font-size="10" fill="#115e59">시뮬레이터 · 국제 워크숍 · 공동연구</text>
+            </svg>
+            <div class="diagram-caption">
+              <strong>그림 3.</strong> APRL의 기존 연구 자산을 &lsquo;Lifelong Embodied Memory&rsquo; 테이블과 장기 해자로 통합하는 전략 구조.
+            </div>
+          </div>
+
+          <h3>APRL 기존 연구 자산과 확장 의제 매핑</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 30%;">기존 연구 자산</th>
+                  <th>새롭게 확장할 수 있는 연구 의제</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Scan Context</td>
+                  <td>장소에 대한 장기 기억과 회상 (Long-Term Place Recall)</td>
+                </tr>
+                <tr>
+                  <td>MulRan</td>
+                  <td>반복 경험과 시간에 따른 공간 변화 (Temporal Spatial Shift)</td>
+                </tr>
+                <tr>
+                  <td>LT-mapper</td>
+                  <td>기억의 갱신과 선택적 망각 (Memory Revision &amp; Forgetting)</td>
+                </tr>
+                <tr>
+                  <td>HeLiPR</td>
+                  <td>이질적인 감각 양식을 관통하는 기억의 일관성 (Cross-Modal Consistency)</td>
+                </tr>
+                <tr>
+                  <td>RealVLN</td>
+                  <td>실제 물리 환경에서의 언어 기반 행동 (Grounded Language Action)</td>
+                </tr>
+                <tr>
+                  <td>SocialACT / HINT</td>
+                  <td>인간과의 상호작용을 통한 지식 획득 (Socially Acquired Knowledge)</td>
+                </tr>
+                <tr>
+                  <td>AIMS</td>
+                  <td>능동적 상호작용과 장기 공간 기억 (Active Spatial Memory)</td>
+                </tr>
+                <tr>
+                  <td>Oxford Change &amp; Memory</td>
+                  <td>세계의 변화와 에이전트 내부 지식의 변화 동기화</td>
+                </tr>
+                <tr>
+                  <td>Lifelong VLN</td>
+                  <td>누적 경험이 미래 의사결정과 행동에 미치는 인과적 영향</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>테이블을 제대로 세우기 위한 7가지 구성 요소</h3>
+          <p>새로운 테이블은 논문 한 편으로 세워지지 않는다. 다른 연구자들이 실제로 찾아와 앉을 수 있는 생태계 인프라가 필요하다.</p>
+          <ul class="pillar-list">
+            <li><span class="pillar-num">1</span>새로운 문제를 엄밀하게 정의하는 정식화 논문</li>
+            <li><span class="pillar-num">2</span>타 연구자들이 즉시 쓸 수 있는 장기 시계열 데이터셋</li>
+            <li><span class="pillar-num">3</span>기억의 효용과 부작용(오염·망각)을 측정하는 평가 지표</li>
+            <li><span class="pillar-num">4</span>기존 패러다임의 구조적 한계를 드러내는 벤치마크</li>
+            <li><span class="pillar-num">5</span>타 연구실이 낮은 장벽으로 참여 가능한 시뮬레이터</li>
+            <li><span class="pillar-num">6</span>국제 학회 워크숍 및 글로벌 공동연구 네트워크</li>
+            <li><span class="pillar-num">7</span>수년에 걸쳐 축적되는 실제 로봇 현장 경험 데이터</li>
+          </ul>
+
+          <div class="callout-teal">
+            <strong>시간이라는 전략적 해자 (Time as a Moat):</strong> GPU는 자본이 있으면 단기간에 확보할 수 있다. 그러나 <strong>동일한 실제 물리 공간에서 5년에 걸쳐 축적한 계절 변화, 구조 변화, 인간과의 상호작용, 로봇의 실패와 회복 기록</strong>은 아무리 큰 자본을 투입해도 단기간에 복제할 수 없다. 시간이 지나야만 얻을 수 있는 데이터와 문제 정의야말로 대학 연구실이 빅테크와 비대칭 경쟁을 벌일 수 있는 가장 강력한 자산이다.
+          </div>
+        </section>
+
+        <!-- SECTION 07: Cautions & Lab Discussion -->
+        <section id="sec-caution">
+          <div class="section-header">
+            <span class="section-num">07</span>
+            <h2>경계해야 할 오독 &amp; APRL 세미나 토론 질문</h2>
+          </div>
+
+          <div class="callout-warn">
+            <strong>주의할 오독:</strong> 이 글을 &ldquo;박사과정을 그만두고 빨리 창업하거나, 새로운 유행어(Buzzword) 이름만 먼저 선점하라&rdquo;는 뜻으로 읽으면 위험하다. 세상에는 <strong>아무도 손님으로 찾아오지 않는 텅 빈 테이블</strong>도 수없이 많다.
+          </div>
+
+          <h3>지속 가능한 새 테이블이 갖추어야 할 3가지 조건</h3>
+          <div class="cond-grid">
+            <div class="cond-card">
+              <div class="cond-num">CONDITION 01</div>
+              <h4>본질적 난제의 존재</h4>
+              <p>기존 패러다임의 단순 스케일업으로는 해결하기 어려운 물리적·구조적 문제가 실제로 존재하는가?</p>
+            </div>
+            <div class="cond-card">
+              <div class="cond-num">CONDITION 02</div>
+              <h4>커뮤니티의 필연성</h4>
+              <p>나 혼자만의 취향이 아니라, 전 세계 다른 연구자들도 이 문제를 풀어야 할 충분한 과학적·산업적 이유가 있는가?</p>
+            </div>
+            <div class="cond-card">
+              <div class="cond-num">CONDITION 03</div>
+              <h4>시간에 비례하는 독자 자산</h4>
+              <p>연구를 지속할수록 타인이 쉽게 복제할 수 없는 고유 자산(장기 데이터·벤치마크·이론 체계)이 복리로 축적되는가?</p>
+            </div>
+          </div>
+
+          <p>
+            결국 독립 연구실과 대학원생 모두에게 던져지는 전략적 질문은 하나다. 향후 5~10년간 <strong>이미 차려진 테이블에서 몇 등 안에 들 것인가</strong>만큼이나, <strong>어떤 테이블을 직접 설계해 세계의 연구자들을 불러 모을 것인가</strong>를 지금부터 고민해야 한다.
+          </p>
+
+          <!-- Seminar Discussion Prompts -->
+          <div class="seminar-box">
+            <h3>APRL 랩 세미나 토론 질문 (Student Self-Check)</h3>
+            <ul class="seminar-q">
+              <li>
+                <strong>Q1. 내 현재 연구의 포지션 점검</strong>
+                지금 내가 쓰는 논문은 &lsquo;남이 정한 벤치마크 테이블에서 소수점 점수를 올리는 작업&rsquo;인가, 아니면 &lsquo;기존 방법들이 놓친 실패 모드를 드러내고 새로운 평가 기준을 제안하는 작업&rsquo;인가?
+              </li>
+              <li>
+                <strong>Q2. 3년 뒤에도 대체되지 않는 나의 해자(Moat)</strong>
+                3년 뒤 빅테크가 GPU 수만 장과 성숙한 레시피로 일반화 모델을 돌릴 때, 내 연구(SLAM·Neural Sensor·VLN·Lifelong Memory)에서 컴퓨팅 스케일만으로 대체되지 않고 남는 고유 자산은 무엇인가?
+              </li>
+              <li>
+                <strong>Q3. 최근 트렌드 선언문의 비판적 독해</strong>
+                최근 접한 &lsquo;VLA 종말론&rsquo;, &lsquo;World Model&rsquo;, &lsquo;Robot-Use Agent&rsquo; 관련 아티클이나 논문에서 <em>검증 가능한 기술적 근거</em>와 <em>새 테이블을 띄우려는 전략적 프레이밍</em>을 어떻게 분리해 볼 수 있는가?
+              </li>
+              <li>
+                <strong>Q4. APRL의 &lsquo;시간 해자&rsquo;에 대한 나의 기여</strong>
+                우리 연구실이 5년짜리 장기 시계열 로봇 경험 테이블을 세운다면, 내 프로젝트에서 반드시 남기고 공개해야 할 데이터 포맷·실패 로그·평가 지표는 무엇인가?
+              </li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <footer class="doc-footer">
+        <div>DGIST Autonomy &amp; Perceptual Robotics Lab (APRL) · Internal Reading &amp; Strategy Brief</div>
+        <div>Prepared 2026.12.19 · Standalone Editorial HTML</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Reading progress bar
+    const progressBar = document.getElementById("progressBar");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + "%";
+    }, { passive: true });
+
+    // Active TOC highlight
+    const sections = document.querySelectorAll("main section[id]");
+    const tocLinks = document.querySelectorAll("#tocList a");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            tocLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-15% 0px -70% 0px" }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+
+    // Toggle translation section
+    const toggleBtn = document.getElementById("toggleEssayBtn");
+    const essayWrapper = document.getElementById("essayWrapper");
+    toggleBtn.addEventListener("click", () => {
+      const collapsed = essayWrapper.classList.toggle("is-collapsed");
+      toggleBtn.textContent = collapsed ? "본문 펼치기" : "본문 접기";
+      toggleBtn.setAttribute("aria-expanded", String(!collapsed));
+    });
+  </script>
+</body>
+</html>
