@@ -675,7 +675,7 @@
     }
 
     if (isTalksSection) {
-      const currentYear = String(new Date().getFullYear());
+      const currentYear = new Date().getFullYear();
       const groupedRows = section.rows.reduce((groups, row) => {
         const year = rowYear(section, row) || "Undated";
         if (!groups.has(year)) groups.set(year, []);
@@ -685,7 +685,8 @@
 
       return Array.from(groupedRows.entries())
         .map(([year, rows]) => {
-          const open = year === currentYear ? " open" : "";
+          const yearNum = Number(year);
+          const open = !Number.isNaN(yearNum) && yearNum >= currentYear ? " open" : "";
           const cards = rows.map(renderCard).join("");
           return `<details class="profile-data-year-group" data-profile-talk-year="${escapeHtml(year)}"${open}>
             <summary>
