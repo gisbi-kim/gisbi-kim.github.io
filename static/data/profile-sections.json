@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-19",
   "sections": {
     "publications": {
       "title": "Publications/Patents",
@@ -914,6 +914,17 @@
           "Tutorial Site": "",
           "Explorer": "",
           "Website": "https://2027.ieee-icra.org/about/committee/#:~:text=Workshops%20%26%20Tutorials%20Committee"
+        },
+        {
+          "Date": "2027.02",
+          "Category": "Domestic Conf",
+          "Venue": "KRoC 2027",
+          "Role": "Tutorial Organizer",
+          "Event": "",
+          "Title": "KRoC 2nd Spatial AI Tutorial",
+          "Tutorial Site": "",
+          "Explorer": "",
+          "Website": ""
         },
         {
           "Date": "2026.10–present",
