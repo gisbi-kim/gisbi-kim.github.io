@@ -2965,7 +2965,7 @@ section#about.home-section > .container {
 }
 
 section#about.home-section > .container > .row {
-  align-items: center;
+  align-items: stretch;
   margin-left: 0;
   margin-right: 0;
   gap: 24px;
@@ -2973,6 +2973,7 @@ section#about.home-section > .container > .row {
 }
 
 section#about.home-section .col-lg-4 {
+  display: flex;
   flex: 0 0 246px;
   max-width: 246px;
   padding: 0;
@@ -2986,18 +2987,25 @@ section#about.home-section .col-lg-8 {
 }
 
 #about #profile {
+  align-items: center;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 14px;
-  padding: 18px 16px 15px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  padding: 24px 18px 20px;
   text-align: center;
+  width: 100%;
 }
 
 #about #profile .avatar {
   border: 3px solid rgba(255, 255, 255, 0.24);
   box-shadow: 0 10px 24px rgba(4, 15, 28, 0.34);
-  height: 132px;
-  width: 132px;
+  flex-shrink: 0;
+  height: 148px;
+  width: 148px;
 }
 
 #about .portrait-title h2 {
@@ -3007,7 +3015,7 @@ section#about.home-section .col-lg-8 {
   font-weight: 850;
   letter-spacing: -0.03em;
   line-height: 1.18;
-  margin: 11px 0 3px;
+  margin: 14px 0 4px;
 }
 
 #about .portrait-title h3 {
@@ -3043,7 +3051,7 @@ section#about.home-section .col-lg-8 {
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.2;
-  margin-top: 8px;
+  margin-top: 10px;
   padding: 4px 10px;
 }
 
@@ -3057,7 +3065,7 @@ section#about.home-section .col-lg-8 {
 
 #about #profile .network-icon {
   gap: 7px;
-  margin-top: 11px;
+  margin-top: 14px;
 }
 
 #about #profile .network-icon li {
@@ -4175,6 +4183,7 @@ body.dark .profile-data-year-group-hint {
   }
 
   section#about.home-section .col-lg-4 {
+    display: block;
     flex: none;
     max-width: none;
   }
@@ -4182,8 +4191,10 @@ body.dark .profile-data-year-group-hint {
   #about #profile {
     align-items: center;
     display: flex;
+    flex-direction: row;
     flex-wrap: wrap;
     gap: 14px;
+    height: auto;
     justify-content: center;
     padding: 14px;
     text-align: left;
