@@ -624,8 +624,15 @@
           })
           .join("");
         const actionHtml = actions
-          .filter((column) => row[column] && !(isAwardsSection && column === "Event Link"))
+          .filter((column) => (row[column] || row[`${column} Pending`]) && !(isAwardsSection && column === "Event Link"))
           .map((column) => {
+            if (!row[column] && row[`${column} Pending`]) {
+              const pendingLabel =
+                typeof row[`${column} Pending`] === "string"
+                  ? row[`${column} Pending`]
+                  : `${linkLabels[column] || column} (TBA)`;
+              return `<span class="profile-data-link is-disabled" aria-disabled="true">${escapeHtml(pendingLabel)}</span>`;
+            }
             if (isTalksSection && column === "Photo") {
               return `<button class="profile-data-link award-photo-link" type="button" aria-haspopup="dialog" data-talk-popup-images="${escapeHtml(row.Photo.join("|"))}" data-talk-popup-title="${escapeHtml(row.Title)}" data-photo-date="${escapeHtml(row.Date)}" data-photo-caption="${escapeHtml(row["Photo Caption"] || "")}">Photo</button>`;
             }

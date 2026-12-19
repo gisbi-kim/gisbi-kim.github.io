@@ -3861,6 +3861,32 @@ body.dark .profile-data-action .profile-data-link:first-child {
   color: #ffffff;
 }
 
+.profile-data-action .profile-data-link.is-disabled,
+.profile-data-action .profile-data-link.is-disabled:first-child,
+.profile-data-action .profile-data-link.is-disabled:hover,
+.profile-data-action .profile-data-link.is-disabled:focus-visible,
+.profile-data-action .profile-data-link.is-disabled:first-child:hover,
+.profile-data-action .profile-data-link.is-disabled:first-child:focus-visible {
+  background: #f1f5f9;
+  border: 1px dashed #cbd5e1;
+  color: #64748b;
+  cursor: default;
+  pointer-events: none;
+}
+
+body.dark .profile-data-action .profile-data-link.is-disabled,
+body.dark .profile-data-action .profile-data-link.is-disabled:first-child,
+body.dark .profile-data-action .profile-data-link.is-disabled:hover,
+body.dark .profile-data-action .profile-data-link.is-disabled:focus-visible,
+body.dark .profile-data-action .profile-data-link.is-disabled:first-child:hover,
+body.dark .profile-data-action .profile-data-link.is-disabled:first-child:focus-visible {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--rvg-line);
+  color: #7c90a5;
+  cursor: default;
+  pointer-events: none;
+}
+
 /* Reviewers accordion content */
 .profile-reviewers-content {
   display: grid;
