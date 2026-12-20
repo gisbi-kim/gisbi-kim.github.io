@@ -2,6 +2,12 @@
   const originalFetch = window.fetch.bind(window);
   const essays = [
     {
+      "Published Date": "2026.12.20",
+      "Title": "로봇에 ‘비동기’부터 들이대는 순간, 엔지니어링은 이미 진 것이다",
+      "Tags": "Robotics, Systems, VLN, Physical AI, Concurrency",
+      "Link": "https://gisbi-kim.github.io/sync-first-robotics/"
+    },
+    {
       "Published Date": "2026.12.14",
       "Title": "2027년, 연구의 병목은 검증으로 이동한다",
       "Tags": "AI, Robotics, SLAM, Verification, Benchmarking",
@@ -147,7 +153,7 @@
         });
     }
 
-    data.updatedAt = "2026-12-14T00:00:00+09:00";
+    data.updatedAt = "2026-12-20T00:00:00+09:00";
 
     const headers = new Headers(response.headers);
     headers.set("content-type", "application/json; charset=utf-8");
