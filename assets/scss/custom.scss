@@ -541,9 +541,15 @@
   }
 }
 
-@media (min-width: 1400px) {
+@media (min-width: 960px) {
+  /* Keep the title and list aligned, with room for at most seven cards. */
+  .article:has([data-profile-section="essays"]) > .article-container {
+    max-width: 1720px;
+  }
+
   .profile-data-grid-essays {
-    grid-template-columns: repeat(4, 1fr);
+    /* Preserve the former card width: (960px - 40px padding - 3 × 11px gaps) / 4. */
+    grid-template-columns: repeat(auto-fit, minmax(221.75px, 1fr));
   }
 }
 

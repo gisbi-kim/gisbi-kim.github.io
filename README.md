@@ -67,6 +67,10 @@ Standalone essay pages live under `static/<slug>/index.html` and are listed by
 `static/js/essays-overlay.js` on `/essays/`. Bump the overlay query version in
 `content/essays/index.md` when updating the list.
 
+The [Essays index](https://gisbi-kim.github.io/essays/) fits up to seven cards
+per row on wide screens and shows one per row on phones. Its width is scoped
+to the index in `assets/scss/custom.scss` so individual essays keep their reading width.
+
 [Let’s Value Taste. Let’s Build It.](https://gisbi-kim.github.io/value-and-build-taste/)
 (October 11, 2026) preserves the author's Korean text and provides a complete
 [English translation](https://gisbi-kim.github.io/value-and-build-taste/en/).
