@@ -47,7 +47,8 @@
       "Published Date": "2026.08.16",
       "Title": "Taste, Productization, and Shipping",
       "Tags": "AI, Product Sense, Productization, Shipping",
-      "Link": "https://gisbi-kim.github.io/taste-productization-shipping/"
+      "Link": "https://gisbi-kim.github.io/taste-productization-shipping/",
+      "Selected": true
     },
     {
       "Published Date": "2026.08.15",
@@ -165,7 +166,7 @@
         });
     }
 
-    data.updatedAt = "2026-12-22T00:00:00+09:00";
+    data.updatedAt = "2026-12-23T00:00:00+09:00";
 
     const headers = new Headers(response.headers);
     headers.set("content-type", "application/json; charset=utf-8");

@@ -311,6 +311,12 @@
       .filter(Boolean);
   }
 
+  function isSelectedEssay(row) {
+    const value = row && row.Selected;
+    if (typeof value === "boolean") return value;
+    return /^(true|yes|y|1|selected)$/i.test(String(value || "").trim());
+  }
+
   function applyEssayFilters(rows, filters) {
     return filters.tag === "all" ? rows : rows.filter((row) => essayTags(row).includes(filters.tag));
   }
@@ -529,7 +535,7 @@
     const metas = metaColumns(columns, primary).filter((column) => {
       if (isPublicationSection && ["Types", "Category"].includes(column)) return false;
       if (isAcademicServiceSection && column === "Category") return false;
-      if (isEssaysSection && column === "Tags") return false;
+      if (isEssaysSection && ["Tags", "Selected"].includes(column)) return false;
       if (isFundedProjectsSection && column === "Status") return false;
       if (isFundedProjectsSection && column === "Figure") return false;
       return true;
@@ -545,6 +551,10 @@
           isPublicationSection && isAprlPublication(row)
             ? '<span class="profile-data-badge profile-data-badge-aprl">APRL</span>'
             : "";
+        const isSelected = isEssaysSection && isSelectedEssay(row);
+        const selectedEssayBadge = isSelected
+          ? '<span class="profile-data-badge profile-data-badge-selected">Selected</span>'
+          : "";
         const essayTagBadges =
           isEssaysSection && row.Tags
             ? String(row.Tags)
@@ -592,7 +602,7 @@
         const awardScopeBadge = isAwardsSection && ["International", "Domestic"].includes(row.Scope)
           ? `<span class="profile-data-badge profile-data-badge-talk-${row.Scope.toLowerCase()}">${escapeHtml(row.Scope)}</span>`
           : "";
-        const badgeHtml = `${awardScopeBadge}${publicationBadges}${aprlBadge}${essayTagBadges}${conferenceCategoryBadge}${conferenceBadge}${talksBadge}${researchInstituteBadge}${industryBadge}${governmentBadge}${fundedStatusBadge}${academicServiceBadge}${teachingCodeBadge}${mainTeachingBadge}`;
+        const badgeHtml = `${awardScopeBadge}${publicationBadges}${aprlBadge}${selectedEssayBadge}${essayTagBadges}${conferenceCategoryBadge}${conferenceBadge}${talksBadge}${researchInstituteBadge}${industryBadge}${governmentBadge}${fundedStatusBadge}${academicServiceBadge}${teachingCodeBadge}${mainTeachingBadge}`;
         const metaHtml = metas
           .filter((column) => row[column] && !(isTeachingSection && column === "Code"))
           .map((column) => {
@@ -661,7 +671,7 @@
           isFundedProjectsSection && row.Status
             ? ` profile-data-card-funded-${String(row.Status).toLowerCase()}`
             : "";
-        const cardClass = `profile-data-card${hasCardFigure ? " profile-data-card-publication" : ""}${fundedStatusClass}${isMainTeaching ? " profile-data-card-main" : ""}`;
+        const cardClass = `profile-data-card${hasCardFigure ? " profile-data-card-publication" : ""}${fundedStatusClass}${isMainTeaching ? " profile-data-card-main" : ""}${isSelected ? " profile-data-card-selected" : ""}`;
         const titleValue =
           isTeachingSection && primary === "Course"
             ? renderTeachingCourse(row[primary])

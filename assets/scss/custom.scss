@@ -3689,6 +3689,23 @@ body.dark .profile-data-year-group summary:focus-visible {
   transform: translateY(-2px);
 }
 
+.profile-data-card-selected {
+  background: linear-gradient(180deg, #fffaf0 0%, #fdf2dc 100%);
+  border-color: #e2c284;
+  box-shadow: inset 3px 0 0 var(--rvg-amber), var(--rvg-shadow);
+}
+
+.profile-data-card-selected:hover {
+  border-color: #cfa454;
+  box-shadow: inset 3px 0 0 var(--rvg-amber), var(--rvg-shadow-hover);
+}
+
+.profile-data-badge-selected {
+  background: var(--rvg-amber-bg);
+  border-color: #e2c284;
+  color: var(--rvg-amber-ink);
+}
+
 .profile-data-year-group-grid .profile-data-card {
   background: var(--rvg-soft);
   box-shadow: none;
@@ -4180,6 +4197,23 @@ body.dark section#essays .profile-data-more-link {
 
 body.dark .profile-data-year-group-grid .profile-data-card {
   background: rgba(255, 255, 255, 0.03);
+}
+
+body.dark .profile-data-card-selected {
+  background: linear-gradient(180deg, rgba(150, 90, 22, 0.24) 0%, rgba(150, 90, 22, 0.14) 100%);
+  border-color: rgba(235, 176, 103, 0.48);
+  box-shadow: inset 3px 0 0 var(--rvg-amber), var(--rvg-shadow);
+}
+
+body.dark .profile-data-card-selected:hover {
+  border-color: rgba(235, 176, 103, 0.72);
+  box-shadow: inset 3px 0 0 var(--rvg-amber), var(--rvg-shadow-hover);
+}
+
+body.dark .profile-data-badge-selected {
+  background: var(--rvg-amber-bg);
+  border-color: rgba(235, 176, 103, 0.45);
+  color: var(--rvg-amber-ink);
 }
 
 body.dark .profile-data-year-group-title,
