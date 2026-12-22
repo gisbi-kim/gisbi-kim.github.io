@@ -2,6 +2,12 @@
   const originalFetch = window.fetch.bind(window);
   const essays = [
     {
+      "Published Date": "2026.12.22",
+      "Title": "APRL 연구 노트 — 지식의 나무와 로봇의 기억, 가설에서 실험으로",
+      "Tags": "Research, Robotics, First Principles, Experiment Design, Spatial AI",
+      "Link": "https://gisbi-kim.github.io/aprl-research-notes/"
+    },
+    {
       "Published Date": "2026.12.20",
       "Title": "로봇에 ‘비동기’부터 들이대는 순간, 엔지니어링은 이미 진 것이다",
       "Tags": "Robotics, Systems, VLN, Physical AI, Concurrency",
@@ -153,7 +159,7 @@
         });
     }
 
-    data.updatedAt = "2026-12-20T00:00:00+09:00";
+    data.updatedAt = "2026-12-22T00:00:00+09:00";
 
     const headers = new Headers(response.headers);
     headers.set("content-type", "application/json; charset=utf-8");
