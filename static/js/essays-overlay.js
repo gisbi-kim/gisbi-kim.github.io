@@ -17,7 +17,8 @@
       "Published Date": "2026.12.20",
       "Title": "로봇에 ‘비동기’부터 들이대는 순간, 엔지니어링은 이미 진 것이다",
       "Tags": "Robotics, Systems, VLN, Physical AI, Concurrency",
-      "Link": "https://gisbi-kim.github.io/sync-first-robotics/"
+      "Link": "https://gisbi-kim.github.io/sync-first-robotics/",
+      "Selected": true
     },
     {
       "Published Date": "2026.12.14",
@@ -41,7 +42,8 @@
       "Published Date": "2026.08.22",
       "Title": "이름을 붙이는 사람이 연구를 주도한다",
       "Tags": "Research, Naming, Philosophy, Scientific Concepts",
-      "Link": "https://gisbi-kim.github.io/naming-leads-research/"
+      "Link": "https://gisbi-kim.github.io/naming-leads-research/",
+      "Selected": true
     },
     {
       "Published Date": "2026.08.16",
@@ -96,19 +98,22 @@
       "Published Date": "2026.08.02",
       "Title": "첫 1,000회의 인용",
       "Tags": "Research, Academic Impact, Citations, Strategy",
-      "Link": "https://gisbi-kim.github.io/first-1000-citations/"
+      "Link": "https://gisbi-kim.github.io/first-1000-citations/",
+      "Selected": true
     },
     {
       "Published Date": "2026.08.02",
       "Title": "이상적인 연구주제란?",
       "Tags": "Research, Lab Management, Strategy, ROIC",
-      "Link": "https://gisbi-kim.github.io/ideal-research-topic-roic/"
+      "Link": "https://gisbi-kim.github.io/ideal-research-topic-roic/",
+      "Selected": true
     },
     {
       "Published Date": "2026.08.02",
       "Title": "연구실경영학 — 승률을 설계하는 연구실",
       "Tags": "Research, Lab Management, Strategy",
-      "Link": "https://gisbi-kim.github.io/lab-management-designing-win-rate/"
+      "Link": "https://gisbi-kim.github.io/lab-management-designing-win-rate/",
+      "Selected": true
     },
     {
       "Published Date": "2026.08.02",
@@ -126,7 +131,8 @@
       "Published Date": "2026.07.26",
       "Title": "증명 소화불량에서 데모 소화불량으로",
       "Tags": "AI, Mathematics, Physical AI, Robotics, Research",
-      "Link": "https://gisbi-kim.github.io/tao-ai-math-for-physical-ai/"
+      "Link": "https://gisbi-kim.github.io/tao-ai-math-for-physical-ai/",
+      "Selected": true
     },
     {
       "Published Date": "2026.07.26",

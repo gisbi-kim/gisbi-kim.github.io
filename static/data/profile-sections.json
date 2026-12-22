@@ -1150,7 +1150,8 @@
           "Published Date": "2026.06.28",
           "Title": "로봇공학도로서 학위과정동안 남겨야 할 것은 무엇일까?",
           "Tags": "Robotics, Advice, Reflection",
-          "Link": "https://gisbi-kim.github.io/robotics-phd-videos/"
+          "Link": "https://gisbi-kim.github.io/robotics-phd-videos/",
+          "Selected": true
         },
         {
           "Published Date": "2026.05.16",
