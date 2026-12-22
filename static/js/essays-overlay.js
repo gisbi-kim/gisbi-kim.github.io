@@ -74,7 +74,8 @@
       "Published Date": "2026.08.13",
       "Title": "무엇이 되고 싶은가보다, 어떤 문제를 풀고 싶은가",
       "Tags": "Research, Problem Solving, Academic Career, Strategy",
-      "Link": "https://gisbi-kim.github.io/problem-first-guide/"
+      "Link": "https://gisbi-kim.github.io/problem-first-guide/",
+      "Selected": true
     },
     {
       "Published Date": "2026.08.13",
