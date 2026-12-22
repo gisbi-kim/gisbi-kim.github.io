@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-22",
   "sections": {
     "publications": {
       "title": "Publications/Patents",
@@ -1067,6 +1067,12 @@
         "GitHub"
       ],
       "rows": [
+        {
+          "Title": "모두의 로봇 R&D",
+          "Description": "Explore South Korea’s 2027 government funding calls for robotics and AI. Filter by ministry or research area, compare budgets, and check deadlines against the original announcements.",
+          "Link": "https://gisbi-kim.github.io/modu-robot-rnd/",
+          "GitHub": "https://github.com/gisbi-kim/modu-robot-rnd"
+        },
         {
           "Title": "PDF Grid",
           "Description": "A browser-based PDF viewer that lays out every page in a continuous grid, with adjustable columns, zoom, and saved reading positions. Files stay in your browser.",
