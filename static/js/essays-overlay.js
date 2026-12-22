@@ -3,6 +3,12 @@
   const essays = [
     {
       "Published Date": "2026.12.22",
+      "Title": "로봇이 스스로 실험한다면, 우리는 무엇을 배워야 할까?",
+      "Tags": "Robotics, AI, Education, Research, OpenAI",
+      "Link": "https://gisbi-kim.github.io/robotics-education/"
+    },
+    {
+      "Published Date": "2026.12.22",
       "Title": "APRL 연구 노트 — 지식의 나무와 로봇의 기억, 가설에서 실험으로",
       "Tags": "Research, Robotics, First Principles, Experiment Design, Spatial AI",
       "Link": "https://gisbi-kim.github.io/aprl-research-notes/"
