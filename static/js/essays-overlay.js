@@ -2,6 +2,13 @@
   const originalFetch = window.fetch.bind(window);
   const essays = [
     {
+      "Published Date": "2026.12.24",
+      "Title": "Physical AI 시대의 로보틱스 연구자: 제어와 필드를 넘어 ‘풀스택 AI 시스템’으로",
+      "Tags": "Robotics, Physical AI, AI Systems, Post-Training, Inference, Field Robotics",
+      "Link": "https://gisbi-kim.github.io/fullstack-ai-robotics/",
+      "Selected": true
+    },
+    {
       "Published Date": "2026.12.22",
       "Title": "로봇이 스스로 실험한다면, 우리는 무엇을 배워야 할까?",
       "Tags": "Robotics, AI, Education, Research, OpenAI",
@@ -173,7 +180,7 @@
         });
     }
 
-    data.updatedAt = "2026-12-23T00:00:00+09:00";
+    data.updatedAt = "2026-12-24T00:00:00+09:00";
 
     const headers = new Headers(response.headers);
     headers.set("content-type", "application/json; charset=utf-8");
