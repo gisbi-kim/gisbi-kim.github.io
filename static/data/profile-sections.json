@@ -1068,6 +1068,12 @@
       ],
       "rows": [
         {
+          "Title": "Robotics-Worldwide Radar",
+          "Description": "Interactive radar for the robotics-worldwide mailing list with fine-grained taxonomy (Jobs, CFPs, Journals, Awards, Software), 3D globe, EDA statistics, and Korean/English support.",
+          "Link": "https://gisbi-kim.github.io/robotics-worldwide-radar/",
+          "GitHub": "https://github.com/gisbi-kim/robotics-worldwide-radar"
+        },
+        {
           "Title": "모두의 로봇 R&D",
           "Description": "Explore South Korea’s 2027 government funding calls for robotics and AI. Filter by ministry or research area, compare budgets, and check deadlines against the original announcements.",
           "Link": "https://gisbi-kim.github.io/modu-robot-rnd/",
