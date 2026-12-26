@@ -28,7 +28,7 @@ description: Update Giseop Kim's academic website and companion CV together for 
 - Compare the website, APRL sources and CV by section. Apply verified changes to both sources. Review appointments, service and reviewer years, publications and awards, teaching, funding, advising, and invited talks. Check past end dates, open-ended roles and placeholder titles against current evidence. Keep historical snapshots intact and record unresolved differences.
 - For reviewers, use the event year for conferences. Include confirmed active journal assignments due next year and explicit owner corrections. Exclude invitations alone, canceled reviews, third-party reviewer notices and editor assignments. Publish only venues and years.
 - Run the CV verification skill's date-sensitive checklist even for an unrelated academic edit. Compare pending conference papers with the final programme and APRL records. Remove obsolete status text and unused legend rows. Check the generated README and the actual PDF, including page breaks.
-- Run `python scripts/check_dates.py` from the CV root. The scheduled check flags dates for review. Only service and reviewer rows are copied automatically.
+- Run `python scripts/check_dates.py` from the CV root. The scheduled check flags dates for review. Service and reviewer rows come from the personal site. Both funded project tables come from the public APRL projects page. Run the CV project importer and its drift check when changing funding records.
 
 ## Build and verify
 
@@ -50,4 +50,4 @@ Commit the CV source, generated PDF, README, revision date and changelog togethe
 
 Verify remote source and PDF blob hashes against tested files. Confirm Pages deployment and live content. Inspect the existing CV link and preserve its canonical destination in the CV repository. Report each repository separately if one fails. Never declare synchronization complete after only editing TeX or adding a workflow.
 
-The CV repository workflow automatically polls the website once per hour and rebuilds and commits the CV when service records change. It does not cover awards, talks, appointments, or other sections. Codex must still apply the broader synchronization workflow for those changes. Confirm workflow success and actual CV output; scheduled runs may be delayed or disabled by GitHub.
+The CV repository workflow automatically polls the website once per hour and rebuilds and commits the CV when service records change. It also checks APRL projects and refreshes ongoing and completed tables. Awards, talks and appointments still need manual updates. Codex must still apply the broader synchronization workflow for those changes. Confirm workflow success and actual CV output; scheduled runs may be delayed or disabled by GitHub.
