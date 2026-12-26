@@ -47,7 +47,7 @@ Academic Service includes a collapsed reviewer list, grouped by conferences and 
 
 The Awards section labels each entry International or Domestic and includes a bilingual explanation of the 2026 single-year citation indicators and an in-page viewer for the IROS 2025 HEAI award photos. The figures describe a 2025 citation snapshot, not career-long impact.
 
-The header's **CV** menu opens the [current CV PDF](https://github.com/gisbi-kim/cv-giseopkim/blob/main/main.pdf), maintained in the separate CV repository.
+The header's **CV** menu opens the [CV PDF](https://cdn.jsdelivr.net/gh/gisbi-kim/cv-giseopkim@main/main.pdf) directly in a new tab via jsDelivr. Updates from the CV repository may take time to clear browser and CDN caches.
 
 Media coverage is listed in the homepage's Media section. The November 18, 2026 Maeil Shinmun entry links to the online article and displays the supplied print clipping from `static/media/`.
 
