@@ -10,5 +10,5 @@ type: page
 </div>
 
 <div class="profile-data" data-profile-section="essays" data-profile-view="cards"></div>
-<script src="/js/essays-overlay.js?v=20261224-fullstack-ai-robotics"></script>
-<script src="/js/profile-sections.js?v=20261224-fullstack-ai-robotics" defer></script>
+<script src="/js/essays-overlay.js?v=20261226-aprl-rs-v3"></script>
+<script src="/js/profile-sections.js?v=20261226-aprl-rs-v3" defer></script>

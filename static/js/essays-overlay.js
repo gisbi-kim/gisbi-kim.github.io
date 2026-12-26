@@ -2,6 +2,13 @@
   const originalFetch = window.fetch.bind(window);
   const essays = [
     {
+      "Published Date": "2026.12.26",
+      "Title": "APRL Research Statement v3.0 — MTV (Memory–Trust–Verification): 신뢰하고 스스로 진화하는 Physical AI의 핵심 아키텍처",
+      "Tags": "APRL, Research Statement, Physical AI, Spatial Memory, Trust, Verification",
+      "Link": "https://gisbi-kim.github.io/aprl-research-statement-v3/",
+      "Selected": true
+    },
+    {
       "Published Date": "2026.12.24",
       "Title": "Physical AI 시대의 로보틱스 연구자: 제어와 필드를 넘어 ‘풀스택 AI 시스템’으로",
       "Tags": "Robotics, Physical AI, AI Systems, Post-Training, Inference, Field Robotics",
@@ -180,7 +187,7 @@
         });
     }
 
-    data.updatedAt = "2026-12-24T00:00:00+09:00";
+    data.updatedAt = "2026-12-26T00:00:00+09:00";
 
     const headers = new Headers(response.headers);
     headers.set("content-type", "application/json; charset=utf-8");
