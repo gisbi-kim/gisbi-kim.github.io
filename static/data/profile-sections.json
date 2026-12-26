@@ -998,7 +998,7 @@
         "Conferences": [
           [
             "IEEE International Conference on Robotics and Automation (ICRA)",
-            "2024, 2026, 2027"
+            "2021, 2023, 2024, 2026, 2027"
           ],
           [
             "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
@@ -1010,7 +1010,11 @@
           ],
           [
             "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
-            "2025, 2026"
+            "2025, 2026, 2027"
+          ],
+          [
+            "IEEE/CVF International Conference on Computer Vision (ICCV)",
+            "2025"
           ],
           [
             "European Conference on Computer Vision (ECCV)",
@@ -1043,16 +1047,24 @@
           [
             "International Conference on Space Robotics (iSpaRo)",
             "2026"
+          ],
+          [
+            "ACM Symposium on Virtual Reality Software and Technology (VRST)",
+            "2025"
           ]
         ],
         "Journals": [
           [
             "IEEE Transactions on Robotics (T-RO)",
-            "2023, 2024, 2026"
+            "2023, 2024, 2025, 2026, 2027"
           ],
           [
             "IEEE Robotics and Automation Letters (RA-L)",
-            "2023, 2024, 2025, 2026"
+            "2023, 2024, 2025, 2026, 2027"
+          ],
+          [
+            "IEEE Transactions on Robot Learning (T-RL)",
+            "2026, 2027"
           ],
           [
             "The International Journal of Robotics Research (IJRR)",
@@ -1065,6 +1077,10 @@
           [
             "Advanced Robotics",
             "2024"
+          ],
+          [
+            "Intelligent Service Robotics",
+            "2025, 2026"
           ]
         ]
       }
