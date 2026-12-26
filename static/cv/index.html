@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giseop Kim · CV</title>
+<style>body {font: 1rem/1.6 system-ui; margin: 10vh auto; max-width: 32rem; padding: 1rem; color: #081e34}</style>
+<p id="status" role="status">Opening the latest CV…</p>
+<a href="https://github.com/gisbi-kim/cv-giseopkim/blob/main/main.pdf">View the CV on GitHub</a>
+<script>
+  const repo = "gisbi-kim/cv-giseopkim";
+  const nonce = Date.now();
+  async function openCV() {
+    // Resolve main on every visit. Only immutable PDF URLs are safe to cache.
+    try {
+      const ref = await fetch("https://api.github.com/repos/" + repo + "/git/ref/heads/main?t=" + nonce,
+        { cache: "no-store", signal: AbortSignal.timeout(4000) });
+      if (!ref.ok) throw new Error("GitHub ref unavailable");
+      const { object } = await ref.json();
+      if (!/^[a-f0-9]{40}$/.test(object.sha)) throw new Error("Invalid revision");
+      location.replace("https://cdn.jsdelivr.net/gh/" + repo + "@" + object.sha + "/main.pdf");
+    } catch {
+      // Shared networks can exhaust GitHub's anonymous API quota.
+      const file = await fetch("https://raw.githubusercontent.com/" + repo + "/main/main.pdf?t=" + nonce,
+        { cache: "no-store" });
+      if (!file.ok) throw new Error("PDF unavailable");
+      const pdf = await file.blob();
+      if (await pdf.slice(0, 5).text() !== "%PDF-") throw new Error("Invalid PDF");
+      location.replace(URL.createObjectURL(new Blob([pdf], { type: "application/pdf" })));
+    }
+  }
+  openCV().catch(() => {
+    document.getElementById("status").textContent = "Could not load the latest CV. Please retry or use GitHub.";
+  });
+</script>
+</html>

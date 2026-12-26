@@ -30,5 +30,5 @@ main:
     url: /essays/
     weight: 50
   - name: CV
-    url: https://cdn.jsdelivr.net/gh/gisbi-kim/cv-giseopkim@main/main.pdf
+    url: https://gisbi-kim.github.io/cv/
     weight: 60

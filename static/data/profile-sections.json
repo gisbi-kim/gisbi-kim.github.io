@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-26",
   "sections": {
     "publications": {
       "title": "Publications/Patents",
@@ -903,6 +903,17 @@
           "Tutorial Site": "",
           "Explorer": "",
           "Website": "https://roboticsconference.org/"
+        },
+        {
+          "Date": "2027.06",
+          "Category": "International Conf",
+          "Venue": "CVPR 2027",
+          "Role": "Workshop Organizer",
+          "Event": "",
+          "Title": "Beyond Observation: World Beliefs and Anticipatory Reasoning for Embodied AI",
+          "Tutorial Site": "",
+          "Explorer": "",
+          "Website": ""
         },
         {
           "Date": "2027.05",
