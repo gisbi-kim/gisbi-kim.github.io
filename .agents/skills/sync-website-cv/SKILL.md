@@ -23,6 +23,13 @@ description: Update Giseop Kim's academic website and companion CV together for 
 5. Record the narrow change and evidence type/date in CV `CHANGELOG.md`. Do not imply unrelated facts were reverified.
 6. Assess CV relevance for styling, navigation, essays, and personal projects; these normally need no CV edit. State that assessment rather than inventing a CV change.
 
+## Cross-section checklist for every academic update
+
+- Compare the website, APRL sources and CV by section. Apply verified changes to both sources. Review appointments, service and reviewer years, publications and awards, teaching, funding, advising, and invited talks. Check past end dates, open-ended roles and placeholder titles against current evidence. Keep historical snapshots intact and record unresolved differences.
+- For reviewers, use the event year for conferences. Include confirmed active journal assignments due next year and explicit owner corrections. Exclude invitations alone, canceled reviews, third-party reviewer notices and editor assignments. Publish only venues and years.
+- Run the CV verification skill's date-sensitive checklist even for an unrelated academic edit. Compare pending conference papers with the final programme and APRL records. Remove obsolete status text and unused legend rows. Check the generated README and the actual PDF, including page breaks.
+- Run `python scripts/check_dates.py` from the CV root. The scheduled check flags dates for review. Only service and reviewer rows are copied automatically.
+
 ## Build and verify
 
 Run from the CV root, replacing the date with the actual revision date:
