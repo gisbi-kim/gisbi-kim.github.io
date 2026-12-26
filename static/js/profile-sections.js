@@ -1023,16 +1023,24 @@
     const navbar = document.getElementById("navbar-main");
     if (!navbar) return;
 
-    // The theme prevents native anchor navigation while animating the scroll.
-    // Update history in capture phase without interrupting that animation.
+    // Handle section clicks before the theme queues its 800 ms scroll animation.
     navbar.addEventListener("click", (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = event.target.closest("a.nav-link");
-      if (!link || link.origin !== window.location.origin || link.pathname !== window.location.pathname || link.search !== window.location.search) return;
-      if (!link.hash || !document.getElementById(decodeURIComponent(link.hash.slice(1)))) return;
+      if (!link || link.origin !== window.location.origin || link.pathname !== window.location.pathname || (link.search && link.search !== window.location.search)) return;
+      const section = link.hash && document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!section) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      // The theme's delegated mobile menu handler also needs to be replaced.
+      const menu = navbar.querySelector(".navbar-collapse.show");
+      if (menu) window.jQuery?.(menu).collapse("hide");
       if (window.location.hash !== link.hash) {
         window.history.pushState(null, "", link.hash);
       }
+      const top = window.scrollY + section.getBoundingClientRect().top - navbar.getBoundingClientRect().height;
+      window.scrollTo({ top, behavior: "instant" });
     }, true);
   }
 

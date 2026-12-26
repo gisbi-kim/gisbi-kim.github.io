@@ -189,7 +189,7 @@ sections:
       title: Essays
       text: |
         <p class="profile-data-more-link"><a href="/essays/">View Essays →</a></p>
-        <script src="/js/profile-sections.js?v=20261219-pending-action" defer></script>
+        <script src="/js/profile-sections.js?v=20261226-instant-nav" defer></script>
     design:
       columns: '1'
 

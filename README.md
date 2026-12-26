@@ -41,7 +41,7 @@ Built with [Hugo](https://gohugo.io/) and [Hugo Blox Builder](https://hugoblox.c
 Source under `content/`, configuration in `hugo.yaml` and `config/_default/`.
 Auto-deployed to GitHub Pages on every push to `master`.
 
-Homepage section menus keep smooth scrolling and update the URL fragment (for example, `#talks`), so section addresses can be shared and revisited with browser Back/Forward.
+Homepage section menus jump instantly below the fixed header and update the URL fragment (for example, `#talks`), so section addresses can be shared and revisited with browser Back/Forward.
 
 Academic Service includes a collapsed reviewer list, grouped by conferences and journals, with confirmed participation years. Academic service and reviewer records are maintained in `static/data/profile-sections.json`. The companion CV repository checks this data hourly and rebuilds and commits its CV when service changes. GitHub may delay scheduled runs. The workflow does not synchronize other sections. To synchronize locally, run `python scripts/sync_reviewers.py --cv <path-to-cv>` and rebuild the CV; add `--check` to detect drift.
 
